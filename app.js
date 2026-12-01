@@ -2,7 +2,7 @@ import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 const PUZZLES=[
  {title:"The First Little Check",difficulty:"A warm-up · Easy",fen:"7k/8/5KQ1/8/8/8/8/8 w - - 0 1",solution:"g6g7",prompt:"White to move. Find the move that checkmates the black king in one."},
  {title:"A Queen-Sized Idea",difficulty:"Easy · Look for the net",fen:"7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",solution:"g5g7",prompt:"White to move. The queen has one lovely finishing square. Checkmate in one."},
- {title:"The Corner Surprise",difficulty:"Getting trickier · Medium",fen:"7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",solution:"f7f8",prompt:"White to move. Use the king's support and find checkmate in one."},
+ {title:"The Corner Surprise",difficulty:"Two-move puzzle · Medium",fen:"7k/8/6K1/6Q1/8/8/8/5R2 w - - 0 1",solution:"g5h6",reply:"h8g8",finish:"h6h7",prompt:"White to move. Find a checking move, anticipate Black's only reply, then deliver checkmate on your next move."},
  {title:"The Little Net",difficulty:"Two-move puzzle · Hard",fen:"k7/8/1K6/1Q6/8/8/8/2R5 w - - 0 1",solution:"b5a6",reply:"a8b8",finish:"a6b7",prompt:"White to move. Set the net, watch the king's forced escape, then finish the checkmate."},
  {title:"The Last Page",difficulty:"Final challenge · Hard",fen:"8/8/8/8/6Q1/8/5K2/7k w - - 0 1",solution:"g4g2",prompt:"White to move. The king and queen must work together. Checkmate in one."}
 ];
@@ -11,7 +11,24 @@ const chapters=[{title:"The Strategist",url:"chapters/strategist.html",emoji:"�
 let unlocked=readKeys(),active=0,game=null,selected=null,legalTargets=[],phase=0;
 function readKeys(){try{const a=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.from({length:5},(_,i)=>!!a[i]);}catch{return Array(5).fill(false)}}
 function saveKeys(){localStorage.setItem(STORAGE,JSON.stringify(unlocked));}
-function validatePuzzles(){for(const p of PUZZLES){const g=new Chess(p.fen);const first=g.moves({verbose:true}).find(x=>x.from+x.to+(x.promotion||"")===p.solution);if(!first)throw new Error("Invalid first move: "+p.title);g.move({from:first.from,to:first.to,promotion:first.promotion||"q"});if(p.reply){const replies=g.moves({verbose:true});const reply=replies.find(x=>x.from+x.to+(x.promotion||"")===p.reply);if(replies.length!==1||!reply)throw new Error("Puzzle does not have the expected forced reply: "+p.title);g.move({from:reply.from,to:reply.to,promotion:reply.promotion||"q"});const finish=g.moves({verbose:true}).find(x=>x.from+x.to+(x.promotion||"")===p.finish);if(!finish)throw new Error("Invalid finishing move: "+p.title);g.move({from:finish.from,to:finish.to,promotion:finish.promotion||"q"});if(!g.isCheckmate())throw new Error("Puzzle solution does not end in checkmate: "+p.title);}}
+function validatePuzzles(){
+ for(const p of PUZZLES){
+  const g=new Chess(p.fen);
+  const first=g.moves({verbose:true}).find(x=>x.from+x.to+(x.promotion||"")===p.solution);
+  if(!first)throw new Error("Invalid first move: "+p.title);
+  g.move({from:first.from,to:first.to,promotion:first.promotion||"q"});
+  if(p.reply){
+   const replies=g.moves({verbose:true});
+   const reply=replies.find(x=>x.from+x.to+(x.promotion||"")===p.reply);
+   if(replies.length!==1||!reply)throw new Error("Puzzle does not have the expected forced reply: "+p.title);
+   g.move({from:reply.from,to:reply.to,promotion:reply.promotion||"q"});
+   const finish=g.moves({verbose:true}).find(x=>x.from+x.to+(x.promotion||"")===p.finish);
+   if(!finish)throw new Error("Invalid finishing move: "+p.title);
+   g.move({from:finish.from,to:finish.to,promotion:finish.promotion||"q"});
+  }
+  if(!g.isCheckmate())throw new Error("Puzzle solution does not end in checkmate: "+p.title);
+ }
+}
 function renderLevels(){const host=document.getElementById("levels");host.innerHTML=chapters.map((c,i)=>'<article class="level-card '+(unlocked[i]?"unlocked":"")+'"><span class="num">CHAPTER 0'+(i+1)+'</span><span class="lock">'+(unlocked[i]?"🔓":"🔒")+'</span><div class="emoji">'+c.emoji+'</div><h3>'+c.title+'</h3><p>'+c.desc+'</p>'+(unlocked[i]?'<a href="'+c.url+'">Open this page ↗</a>':'<p>Earn key '+(i+1)+' to open</p>')+'</article>').join("");const count=unlocked.filter(Boolean).length;document.getElementById("progressText").textContent=count+" of 5 keys found";document.querySelectorAll("#progress span").forEach((s,i)=>s.classList.toggle("done",!!unlocked[i]));}
 function loadPuzzle(n){active=n;game=new Chess(PUZZLES[n].fen);selected=null;legalTargets=[];phase=0;document.getElementById("puzzleTitle").textContent=PUZZLES[n].title;document.getElementById("puzzlePrompt").textContent=PUZZLES[n].prompt;document.getElementById("puzzleDifficulty").textContent=PUZZLES[n].difficulty;document.getElementById("puzzleNumber").textContent="PUZZLE 0"+(n+1)+" / 05";document.getElementById("feedback").textContent=unlocked[n]?"Already solved! Your key is waiting below.":"";document.getElementById("reward").classList.toggle("show",unlocked[n]);document.getElementById("rewardLink").href=chapters[n].url;renderBoard();document.getElementById("nextPuzzle").disabled=n===4;}
 function renderBoard(){const host=document.getElementById("board");host.innerHTML="";const rows=game.board();rows.forEach((row,r)=>row.forEach((piece,c)=>{const sq="abcdefgh"[c]+(8-r),b=document.createElement("button");b.type="button";b.className="square "+((r+c)%2===0?"light":"dark")+(selected===sq?" selected":"");b.setAttribute("aria-label",sq+(piece?", "+(piece.color==="w"?"white ":"black ")+piece.type:" empty"));const move=legalTargets.find(m=>m.to===sq);if(move)b.classList.add("last");if(piece){const p=document.createElement("span");p.className="piece "+(piece.color==="w"?"white":"black");p.textContent=({k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"})[piece.type];b.appendChild(p)}else if(move){const dot=document.createElement("span");dot.className="dot";b.appendChild(dot)}if(c===0||r===7){const co=document.createElement("span");co.className="coord";co.textContent=c===0?8-r:"abcdefgh"[c];b.appendChild(co)}b.addEventListener("click",()=>squareClick(sq));host.appendChild(b)}));}
