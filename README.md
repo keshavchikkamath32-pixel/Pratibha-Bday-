@@ -6,7 +6,7 @@ A colourful, mobile-friendly birthday mini-site with five playable chess puzzles
 Open `index.html` in a modern browser while connected to the internet. The chess rules engine is loaded from the chess.js CDN; Google Fonts are optional decoration.
 
 ## How it works
-- Five fixed chess positions, each with a checkmate-in-one objective.
+- Five fixed chess positions, including mate-in-one warm-ups and multi-move forced-mate challenges.
 - Select a white piece, then select a highlighted legal destination.
 - A key is awarded only when the intended move is legal and chess.js confirms checkmate.
 - Each key unlocks a separate page under `chapters/`.
@@ -17,7 +17,7 @@ Open `index.html` in a modern browser while connected to the internet. The chess
 ## Important notes
 - This is a static GitHub Pages website. Browser storage and client-side page checks discourage casual access, but are not server-side security; someone can inspect or alter local browser data.
 - Progress is local to the browser/device. It does not sync between devices.
-- The five current sample challenges are mate-in-one puzzles. Replace or extend them if you want longer multi-move challenges.
+- The later sample challenges include forced two-move mates. The puzzle validator checks each legal move, the forced black reply, and the final checkmate before the board is enabled.
 - Chapter wording is starter copy. Personal photos, memories, voice notes and final birthday messages can be added after they are supplied and approved.
 - Chess rules are handled by chess.js 1.4.0 via CDN, so an internet connection is required for puzzle interaction.
 
