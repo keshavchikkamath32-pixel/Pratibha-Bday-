@@ -57,9 +57,14 @@ function loadPuzzle(n){
 }
 function renderBoard(){
  const host=document.getElementById("board");host.innerHTML="";
- game.board().forEach((row,r)=>row.forEach((piece,c)=>{
-  const sq="abcdefgh"[c]+(8-r),b=document.createElement("button");
-  b.type="button";b.className="square "+((r+c)%2===0?"light":"dark")+(selected===sq?" selected":"");
+ const board=game.board();
+ const rows=userColor==="w"?board:board.slice().reverse().map(row=>row.slice().reverse());
+ rows.forEach((row,r)=>row.forEach((piece,c)=>{
+  const file=userColor==="w"?c:7-c;
+  const rank=userColor==="w"?8-r:r+1;
+  const sq="abcdefgh"[file]+rank;
+  const b=document.createElement("button");b.type="button";
+  b.className="square "+((r+c)%2===0?"light":"dark")+(selected===sq?" selected":"");
   b.setAttribute("aria-label",sq+(piece?", "+(piece.color==="w"?"white ":"black ")+piece.type:" empty"));
   const move=legalTargets.find(m=>m.to===sq);if(move)b.classList.add("last");
   if(piece){const p=document.createElement("span");p.className="piece "+(piece.color==="w"?"white":"black");p.textContent=({k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"})[piece.type];b.appendChild(p);}
