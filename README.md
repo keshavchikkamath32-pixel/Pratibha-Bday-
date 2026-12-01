@@ -6,9 +6,10 @@ A colourful, mobile-friendly birthday mini-site with five playable chess puzzles
 Open `index.html` in a modern browser while connected to the internet. The chess rules engine is loaded from the chess.js CDN; Google Fonts are optional decoration.
 
 ## How it works
-- Five fixed chess positions, including mate-in-one warm-ups and multi-move forced-mate challenges.
-- Select a white piece, then select a highlighted legal destination.
-- A key is awarded only when the intended move is legal and chess.js confirms checkmate.
+- Five published tactical positions: mate in 2, mate in 3, mate in 4, mate in 3, and mate in 6, with ratings rising from 690 to 2466.
+- Puzzle positions and solution lines are credited to MentoChess's sacrifice puzzle collection, sourced there from the CC0 Lichess puzzle database.
+- Select a piece on the player side of the board, then select a legal destination. Some positions ask the player to play Black.
+- Opponent replies are played automatically from the published solution line; a key is awarded only after the complete legal line reaches checkmate.
 - Each key unlocks a separate page under `chapters/`.
 - Keys persist in localStorage on the same browser/device.
 - Locked chapter pages show a return-to-puzzle message if opened directly.
