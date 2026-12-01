@@ -2,10 +2,10 @@ import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 
 const PUZZLES = [
  {title:"The Decoy",rating:690,mate:2,fen:"r5k1/pp3pp1/n2p1q1p/2pP4/2P5/P1NB1b2/1P2QP2/4R1K1 w - - 0 21",line:["Qe8+","Rxe8","Rxe8#"],hint:"The queen can step onto the back rank with check. What happens if the rook takes it?",theme:"Back-rank decoy"},
- {title:"A Knight at the Door",rating:2063,mate:3,fen:"1rbn1r2/1p2k1p1/pNnR1p2/4p3/2N1P1p1/4K2P/B4P2/3R4 w - - 0 32",line:["Rd7+","Bxd7","Rxd7+","Ke8","Nd6#"],hint:"The first rook check is not the finish. Look at the bishop's forced capture, then find the second rook check.",theme:"Rook deflection"},
+ {title:"The Knight's Exit",rating:1174,mate:3,fen:"2Q5/6pp/p4pk1/1p2p3/3q4/1P4P1/P4nBP/5RK1 b - - 5 33",line:["Nh3+","Kh1","Qg1+","Rxg1","Nf2#"],hint:"The knight begins the attack. Notice the queen's route to g1 after the king is pushed into the corner.",theme:"Smothered mate"},
+ {title:"The Rook Sacrifice",rating:1806,mate:4,fen:"2k4r/ppp5/4Rpq1/3p4/1P1P1p2/2P2NPr/P3QPK1/4R3 b - - 1 26",line:["Rxg3+","fxg3","Qxg3+","Kf1","Rh1+","Ng1","Qxg1#"],hint:"The rook sacrifice clears the g-file. The queen and remaining rook take over with a sequence of forcing checks.",theme:"Sacrifice and king hunt"},
  {title:"The Smothered Route",rating:2153,mate:3,fen:"2r4k/4qrpB/3p3p/2nPp3/p4N2/3Q2P1/P4P1P/4R1K1 w - - 6 32",line:["Ng6+","Kxh7","Nf8+","Kg8","Qh7+","Kxf8","Qh8#"],hint:"The knight checks first. Keep the king moving into the net; the final queen move is waiting on the h-file.",theme:"Knight and queen net"},
- {title:"The Long Rook Lift",rating:2308,mate:5,fen:"6rk/p2rQ1pp/1p6/2p5/P6P/6P1/3qPR1K/B7 w - - 1 30",line:["Bxg7+","Rxg7","Rf8+","Rg8","Qe5+","Rg7","Rxg8+","Kxg8","Qe8#"],hint:"Start with the bishop sacrifice. Every check must improve the position; notice how the rooks are pulled onto vulnerable squares.",theme:"Deflection and coordination"},
- {title:"The Last Combination",rating:2466,mate:6,fen:"r2qkb1r/ppp2ppp/1n6/4N3/3n4/1BNP4/PPP2PPP/R1Bb1RK1 w kq - 0 10",line:["Bxf7+","Ke7","Bg5+","Kd6","Ne4+","Kxe5","f4+","Kf5","Ng3+","Kg4","Bh5#"],hint:"This is a forcing sequence. Keep checking, but don't rush: the knight and bishop coordinate to close the final escape square.",theme:"King hunt"}
+ {title:"The Last Combination",rating:2466,mate:6,fen:"r2qkb1r/ppp2ppp/1n6/4N3/3n4/1BNP4/PPP2PPP/R1Bb1RK1 w kq - 0 10",line:["Bxf7+","Ke7","Bg5+","Kd6","Ne4+","Kxe5","f4+","Kf5","Ng3+","Kg4","Bh5#"],hint:"A long forcing sequence. Keep checking, but don't rush: the knight and bishop coordinate to close the final escape square.",theme:"A king hunt"}
 ];
 
 const STORAGE="pratibha-scrapbook-keys-v1";
@@ -16,7 +16,7 @@ const chapters=[
  {title:"The Memories",url:"chapters/the-memories.html",desc:"Moments worth keeping close.",label:"the keepsakes"},
  {title:"The Unwritten Chapter",url:"chapters/unwritten.html",desc:"A birthday letter for you.",label:"open last"}
 ];
-let unlocked=readKeys(),active=0,game=null,selected=null,legalTargets=[],expected=[],ply=0,hintOpen=false,blackTimer=null;
+let unlocked=readKeys(),active=0,game=null,selected=null,legalTargets=[],ply=0,hintOpen=false,blackTimer=null,userColor="w";
 function readKeys(){try{const a=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.from({length:5},(_,i)=>!!a[i]);}catch{return Array(5).fill(false)}}
 function saveKeys(){localStorage.setItem(STORAGE,JSON.stringify(unlocked));}
 function preparePuzzle(p){
@@ -37,7 +37,7 @@ function renderLevels(){
 }
 function loadPuzzle(n){
  if(blackTimer)clearTimeout(blackTimer);
- active=n;game=new Chess(PUZZLES[n].fen);selected=null;legalTargets=[];ply=0;hintOpen=false;
+ active=n;game=new Chess(PUZZLES[n].fen);userColor=game.turn();selected=null;legalTargets=[];ply=0;hintOpen=false;
  const p=PUZZLES[n];
  document.getElementById("puzzleTitle").textContent=p.title;
  document.getElementById("puzzlePrompt").textContent="White to move · mate in "+p.mate+".";
@@ -51,7 +51,7 @@ function loadPuzzle(n){
  document.getElementById("reward").classList.toggle("show",unlocked[n]);
  document.getElementById("rewardLink").href=chapters[n].url;
  document.getElementById("rewardTitle").textContent="Key "+(n+1)+" found";
- document.getElementById("sideToMove").textContent="WHITE TO MOVE";
+ document.getElementById("sideToMove").textContent=(userColor==="w"?"WHITE":"BLACK")+" TO MOVE";
  renderBoard();
  document.getElementById("nextPuzzle").disabled=n===4;
 }
@@ -64,15 +64,15 @@ function renderBoard(){
   const move=legalTargets.find(m=>m.to===sq);if(move)b.classList.add("last");
   if(piece){const p=document.createElement("span");p.className="piece "+(piece.color==="w"?"white":"black");p.textContent=({k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"})[piece.type];b.appendChild(p);}
   else if(move){const dot=document.createElement("span");dot.className="dot";b.appendChild(dot);}
-  if(c===0||r===7){const co=document.createElement("span");co.className="coord";co.textContent=c===0?8-r:"abcdefgh"[c];b.appendChild(co);}
+  if(c===0||r===7){const co=document.createElement("span");co.className="coord";co.textContent=c===0?rank:"abcdefgh"[file];b.appendChild(co);}
   b.addEventListener("click",()=>squareClick(sq));host.appendChild(b);
  }));
 }
 function squareClick(sq){
- if(unlocked[active]||game.isGameOver()||game.turn()!=="w")return;
+ if(unlocked[active]||game.isGameOver()||game.turn()!==userColor)return;
  const piece=game.get(sq);
  if(selected){const target=legalTargets.find(m=>m.to===sq);if(target){attemptMove(selected,sq);return;}}
- if(piece&&piece.color==="w"){selected=sq;legalTargets=game.moves({square:sq,verbose:true});renderBoard();return;}
+ if(piece&&piece.color===userColor){selected=sq;legalTargets=game.moves({square:sq,verbose:true});renderBoard();return;}
  selected=null;legalTargets=[];renderBoard();
 }
 function wrongMove(){document.getElementById("feedback").textContent="Legal move, but not the move in this combination. Reset the position and calculate again.";selected=null;legalTargets=[];renderBoard();}
@@ -84,16 +84,16 @@ function attemptMove(from,to){
  game.move({from,to,promotion:move.promotion||"q"});ply++;selected=null;legalTargets=[];renderBoard();
  if(game.isCheckmate()){solvePuzzle();return;}
  document.getElementById("feedback").textContent=expectedMove.san+" — good. Now read the reply.";
- document.getElementById("sideToMove").textContent="BLACK TO MOVE";
+ document.getElementById("sideToMove").textContent=(userColor==="w"?"BLACK":"WHITE")+" TO MOVE";
  blackTimer=setTimeout(playBlackReply,650);
 }
 function playBlackReply(){
  if(!game||game.isGameOver())return;
  const m=PUZZLES[active].moves[ply];
- if(!m||m.color!=="b"){document.getElementById("feedback").textContent="Position paused. Your move.";return;}
+ if(!m||m.color===userColor){document.getElementById("feedback").textContent="Your move.";return;}
  game.move({from:m.from,to:m.to,promotion:m.promotion||"q"});ply++;renderBoard();
  if(game.isCheckmate()){solvePuzzle();return;}
- document.getElementById("sideToMove").textContent="WHITE TO MOVE";
+ document.getElementById("sideToMove").textContent=(userColor==="w"?"WHITE":"BLACK")+" TO MOVE";
  document.getElementById("feedback").textContent="Black replies "+m.san+". Find your next move.";
 }
 function solvePuzzle(){
