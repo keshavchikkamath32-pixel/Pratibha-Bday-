@@ -72,3 +72,19 @@ body{background-color:#eee2d0;background-image:linear-gradient(90deg,#e4d4be 1px
 .chapter-paper h1{font-family:Kalam,cursive}
 @media(max-width:900px){.scrapbook-pages{grid-template-columns:repeat(3,1fr)}.quest-layout{grid-template-columns:1fr}.progress-sheet{max-width:100%;min-height:0}.paper-stamp{right:22px}}
 @media(max-width:600px){.scrapbook-pages{grid-template-columns:repeat(2,1fr);gap:14px}.level-card:nth-child(n){margin-top:0}.photo-slip{height:92px}.level-card h3{font-size:20px}.puzzle-card{padding:19px 15px}.puzzle-card:before{inset:6px}.puzzle-card h3{font-size:29px}.puzzle-tools{gap:6px}.paper-button{font-size:12px;padding:7px 9px}.loose-note{margin:15px 5px 50px}.board-shell{max-width:100%}}
+
+/* Replace synthetic gradient thumbnails with paper scraps and ink doodles */
+.photo-slip{overflow:hidden;background:#e8dcc6;border:6px solid #fff;box-shadow:0 1px 4px #6a59431a}
+.slip-1{background-color:#e5d8c2;background-image:repeating-linear-gradient(0deg,transparent 0 15px,#d7c7ae 16px,#d7c7ae 17px)}
+.slip-2{background-color:#d7e1d6;background-image:radial-gradient(circle at 30% 30%,#f4ead5 0 3px,transparent 4px),radial-gradient(circle at 70% 60%,#b7c8b6 0 2px,transparent 3px)}
+.slip-3{background-color:#ead6bd;background-image:repeating-linear-gradient(135deg,transparent 0 12px,#dfc5a5 13px,#dfc5a5 14px)}
+.slip-4{background-color:#d9e1df;background-image:repeating-linear-gradient(90deg,transparent 0 19px,#c5d1cc 20px,#c5d1cc 21px)}
+.slip-5{background-color:#e7d7d0;background-image:radial-gradient(circle at 70% 25%,#f7e8d7 0 13px,transparent 14px),repeating-linear-gradient(0deg,transparent 0 20px,#dcc7bd 21px,#dcc7bd 22px)}
+.photo-slip:after{content:"";position:absolute;width:43px;height:43px;right:14px;top:17px;border:2px solid #fffdf5;border-radius:50%;opacity:.7;transform:rotate(12deg)}
+.slip-1:after{border-radius:2px;width:40px;height:40px;right:20px;top:20px;transform:rotate(8deg)}
+.slip-2:after{width:36px;height:48px;border-radius:45% 45% 5px 5px;right:22px;top:13px}
+.slip-3:after{width:65px;height:2px;border:0;background:#fffdf5;border-radius:0;right:12px;top:37px;transform:rotate(-28deg)}
+.slip-4:after{width:48px;height:48px;border-radius:0;right:17px;top:18px;transform:rotate(45deg)}
+.slip-5:after{width:52px;height:38px;border-radius:0 12px 0 0;right:14px;top:17px;transform:rotate(-8deg)}
+.photo-mark{background:#fffaf0d9;padding:1px 4px}
+@media(max-width:600px){.photo-slip:after{right:9px;top:12px}}
