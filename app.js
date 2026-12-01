@@ -1,3 +1,4 @@
+import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 const PUZZLES=[
  {title:"The First Little Check",difficulty:"A warm-up · Easy",fen:"7k/8/5KQ1/8/8/8/8/8 w - - 0 1",solution:"g6g7",prompt:"White to move. Find the move that checkmates the black king in one."},
  {title:"A Queen-Sized Idea",difficulty:"Easy · Look for the net",fen:"7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",solution:"g5g7",prompt:"White to move. The queen has one lovely finishing square. Checkmate in one."},
