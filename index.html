@@ -7,6 +7,14 @@
 <script type="module" src="app.js"></script>
 </head><body>
 <div class="wrap">
+<div class="ca-float-layer" aria-hidden="true">
+<div class="ca-doodle calc-doodle" data-speed="-0.10"><div class="calc-head">CASIO</div><div class="calc-screen">123456</div><div class="calc-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="ca-doodle ledger-doodle" data-speed="0.075"><span class="doodle-caption">WORKING NOTES</span><b>Dr.</b><b>Cr.</b><hr><hr><hr><hr><span class="ledger-total">────────</span></div>
+<div class="ca-doodle rupee-doodle" data-speed="-0.055">₹</div>
+<div class="ca-doodle pen-doodle" data-speed="0.12"></div>
+<div class="ca-doodle file-doodle" data-speed="-0.085"><small>INCOME TAX</small><strong>ITR</strong><span>ASSESSMENT<br>YEAR 2026–27</span></div>
+<div class="ca-doodle abacus-doodle" data-speed="0.065"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
 <header class="topbar"><div class="logo">little things, <span>big memories.</span></div><div class="topnote">made just for you ✂</div></header>
 <main>
 <section class="hero">
@@ -21,4 +29,7 @@
 <div class="footer"><span>Cut, pasted & made with care ♡</span><span>Pratibha's birthday scrapbook · 03.12</span><button class="btn secondary small" id="resetProgress" type="button">Reset keys on this device</button></div>
 </main></div>
 <div id="lockedToast" hidden style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29313d;color:white;padding:12px 18px;border-radius:99px;z-index:5">That page is still tucked away. Earn its key first! ♡</div>
+<script>
+(()=>{const layer=document.querySelector('.ca-float-layer');if(!layer)return;let ticking=false;const move=()=>{const y=window.scrollY||0;layer.querySelectorAll('[data-speed]').forEach(el=>el.style.setProperty('--scroll-shift',(y*Number(el.dataset.speed)).toFixed(1)+'px'));ticking=false};window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(move);ticking=true}},{passive:true});move()})();
+</script>
 </body></html>
