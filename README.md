@@ -1,30 +1,25 @@
-# The Queen's Chronicles — Pratibha Birthday Prototype
+# Pratibha's Birthday Scrapbook
 
-A small, dependency-free birthday experience built as a single-page website.
+A colourful, mobile-friendly birthday mini-site with five playable chess puzzles, five earned keys, and five separate chapter pages.
 
-## Preview locally
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
-3. The chess-inspired quiz, key unlocks, chapter reveals and birthday note work locally.
+## Run locally
+Open `index.html` in a modern browser while connected to the internet. The chess rules engine is loaded from the chess.js CDN; Google Fonts are optional decoration.
 
-## Publish with GitHub Pages
-1. Open the repository on GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then Save.
-5. Wait for GitHub Pages to publish. The site URL will appear in the Pages settings.
+## How it works
+- Five fixed chess positions, each with a checkmate-in-one objective.
+- Select a white piece, then select a highlighted legal destination.
+- A key is awarded only when the intended move is legal and chess.js confirms checkmate.
+- Each key unlocks a separate page under `chapters/`.
+- Keys persist in localStorage on the same browser/device.
+- Locked chapter pages show a return-to-puzzle message if opened directly.
+- Responsive scrapbook styling with paper textures, tape, doodles, stickers and colourful accents.
 
-## Current prototype behaviour
-- Three multiple-choice, chess-themed challenges.
-- A correct answer unlocks one of three keys.
-- Each key reveals a personal chapter.
-- The final birthday note opens in a modal.
-- Responsive layout for desktop and mobile.
+## Important notes
+- This is a static GitHub Pages website. Browser storage and client-side page checks discourage casual access, but are not server-side security; someone can inspect or alter local browser data.
+- Progress is local to the browser/device. It does not sync between devices.
+- The five current sample challenges are mate-in-one puzzles. Replace or extend them if you want longer multi-move challenges.
+- Chapter wording is starter copy. Personal photos, memories, voice notes and final birthday messages can be added after they are supplied and approved.
+- Chess rules are handled by chess.js 1.4.0 via CDN, so an internet connection is required for puzzle interaction.
 
-## Before sharing
-Replace the sample chapter messages with personal words, add any approved photos or voice notes, and test the site on a phone. The current chess challenges are illustrative riddles, not verified chess positions or a live multiplayer chess game.
-
-## Notes
-- No build step or package installation is required.
-- Google Fonts are loaded online; system serif/sans-serif fallbacks are included.
-- The repository should be set to **Private** if the birthday surprise should remain unlisted from public browsing. GitHub Pages visibility depends on the account/plan and repository settings.
+## Deploy
+GitHub Actions deploys the repository root to GitHub Pages when commits are pushed to `main`. Check **Settings → Pages** and the **Actions** tab if the site is not yet live.
