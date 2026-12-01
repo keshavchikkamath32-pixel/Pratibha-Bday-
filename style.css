@@ -142,3 +142,50 @@ body{background-color:#eee2d0;background-image:linear-gradient(90deg,#e4d4be 1px
 .abacus-doodle span{width:8px;height:8px;border-radius:50%;background:#d47e67;z-index:1;box-shadow:0 0 0 1px #b66b58}.abacus-doodle span:nth-child(2n){background:#87aaa1;box-shadow:0 0 0 1px #668e83}
 @media(max-width:700px){.calc-doodle{left:-13px;top:18%}.ledger-doodle{right:-32px;top:64%}.rupee-doodle{right:3%;top:42%;font-size:34px}.file-doodle{right:4%;top:12%;transform:scale(.8) translate3d(0,var(--scroll-shift,0px),0) rotate(var(--tilt,0deg))}.pen-doodle{left:1%;top:79%}.abacus-doodle{left:9%;top:72%}}
 @media(prefers-reduced-motion:reduce){.ca-doodle{will-change:auto}.ca-float-layer{display:none}}
+
+/* Pinterest-y CA study desk collage: layered paper, pastel stationery and sticker notes */
+.ca-float-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:layout paint}
+.wrap{position:relative;z-index:1}
+.ca-doodle{position:absolute;display:block;will-change:transform;transform:translate3d(0,var(--scroll-shift,0px),0) rotate(var(--tilt,0deg));user-select:none;filter:drop-shadow(2px 4px 2px #78624a20)}
+.sticker-calc{top:10%;left:2.5%;width:92px;padding:9px;background:#d8c7a8;border:2px solid #a99572;border-radius:9px;box-shadow:4px 5px 0 #bba783;--tilt:-11deg;color:#675a48}
+.sticker-calc small{display:block;font:900 8px 'DM Sans',sans-serif;letter-spacing:.2em}.sticker-calc b{display:block;margin:6px 0;padding:6px;background:#c7d1b5;border:1px solid #98a58d;text-align:right;font:700 14px monospace}.sticker-calc span{font:700 9px monospace}
+.sticky-tax{top:37%;left:1.8%;width:112px;min-height:118px;padding:14px 12px 10px;background:#ffdf83;border:1px solid #e6c66c;box-shadow:3px 4px 0 #d7b95f;--tilt:5deg;color:#63543f}
+.sticky-tax:before,.exam-slip:before,.mini-book:before{content:"";position:absolute;top:-8px;left:36%;width:42px;height:13px;background:#fff8d9b8;transform:rotate(-4deg)}
+.sticky-tax small{display:block;font:700 9px 'DM Sans',sans-serif;letter-spacing:.1em;margin-bottom:8px}.sticky-tax b,.sticky-tax i{display:block;font:700 12px Kalam,cursive;font-style:normal;line-height:1.55}
+.rupee-sticker{top:19%;right:9%;font:700 62px Kalam,cursive;color:#ef8a72;--tilt:13deg;text-shadow:2px 3px #fff6e6}
+.mini-ledger{top:67%;right:2.5%;width:112px;height:118px;padding:18px 12px 10px;background:repeating-linear-gradient(0deg,#fff8e9 0 17px,#eadfcb 18px);border:7px solid #fffdf4;box-shadow:2px 4px 0 #cbbca4;--tilt:-6deg;color:#778b80}
+.mini-ledger b{display:inline-block;width:47%;font:700 12px Kalam,cursive}.mini-ledger hr{border:0;border-top:1px solid #dfd2bd;margin:9px 0}.mini-ledger small{font:700 7px 'DM Sans',sans-serif;letter-spacing:.08em}
+.itr-folder{top:13%;right:25%;width:92px;height:108px;padding:13px 8px;background:#c9dfd3;border:1px solid #9fbea9;box-shadow:4px 5px 0 #a8c5b3;--tilt:8deg;text-align:center;color:#557667}
+.itr-folder:before{content:"";position:absolute;top:-8px;left:0;width:35px;height:10px;background:#b8d2c1;border-radius:5px 5px 0 0}
+.itr-folder small{font:900 7px 'DM Sans',sans-serif;letter-spacing:.1em}.itr-folder strong{display:block;font:700 32px Kalam,cursive;line-height:1.25}.itr-folder span{font:6px 'DM Sans',sans-serif;letter-spacing:.04em}
+.pencil-sticker{top:76%;left:7%;width:12px;height:122px;background:linear-gradient(90deg,#e5a65f,#f8cf83 45%,#d99450);border:1px solid #c18449;border-radius:5px 5px 2px 2px;--tilt:29deg}
+.pencil-sticker:before{content:"";position:absolute;top:-12px;left:1px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:13px solid #c28b6a}
+.pencil-sticker:after{content:"";position:absolute;bottom:-5px;left:3px;width:4px;height:7px;background:#554b43}
+.paperclip-sticker{top:52%;left:17%;width:24px;height:51px;border:4px solid #8eb4b0;border-radius:14px;--tilt:-22deg}
+.highlighter-sticker{top:85%;right:23%;width:16px;height:91px;border-radius:5px;background:#f29b92;border:1px solid #d67e78;--tilt:22deg}
+.highlighter-sticker span{position:absolute;top:9px;left:3px;width:8px;height:5px;background:#ffe4bf;border-radius:2px}
+.exam-slip{top:48%;right:13%;width:128px;height:90px;padding:13px 10px;background:#fff1e5;border:1px dashed #e3a58f;box-shadow:3px 4px 0 #d6b8a8;--tilt:7deg;color:#93695c}
+.exam-slip small{display:block;font:700 7px 'DM Sans',sans-serif;letter-spacing:.16em}.exam-slip b{display:block;margin:7px 0;font:700 11px Kalam,cursive}.exam-slip span{font:7px monospace}.exam-slip i{position:absolute;right:8px;bottom:5px;font-style:normal;color:#e78c79;font-size:17px}
+.coffee-sticker{top:84%;left:32%;display:flex;align-items:center;gap:5px;background:#f2d8cc;padding:8px 10px;border-radius:10px;--tilt:-8deg;color:#8d6658}.coffee-sticker span{font-size:26px}.coffee-sticker small{font:900 7px 'DM Sans',sans-serif;letter-spacing:.07em}
+.abacus-sticker{top:27%;left:24%;width:82px;height:45px;border:4px solid #c6a982;border-radius:7px;background:#f8e8c9;display:flex;align-items:center;justify-content:space-evenly;--tilt:-7deg}
+.abacus-sticker:before,.abacus-sticker:after{content:"";position:absolute;left:4px;right:4px;height:2px;background:#b89d77}.abacus-sticker:before{top:12px}.abacus-sticker:after{bottom:12px}
+.abacus-sticker i{width:9px;height:9px;border-radius:50%;background:#e58c78;z-index:1}.abacus-sticker i:nth-child(2n){background:#82aaa0}
+.sticky-star{top:57%;left:6%;width:95px;height:82px;padding-top:13px;background:#c9e0e6;clip-path:polygon(5% 4%,95% 0,100% 90%,10% 100%);text-align:center;color:#5b8290;font:700 42px Kalam,cursive;--tilt:-9deg}
+.sticky-star small{display:block;margin-top:-8px;font:900 7px 'DM Sans',sans-serif;letter-spacing:.1em}
+.calculator-tape{top:8%;right:3%;padding:8px 10px;background:#e9dafa;border:1px solid #cbb8e5;box-shadow:2px 3px 0 #c6b1df;--tilt:5deg;color:#79638f;font:700 10px Kalam,cursive;line-height:1.45}
+.mini-book{top:80%;right:35%;width:108px;height:82px;padding:16px 10px;background:#f4c5bd;border:1px solid #d99f99;box-shadow:3px 4px 0 #d4a29b;--tilt:6deg;color:#875b57}
+.mini-book b{display:block;font:900 7px 'DM Sans',sans-serif;letter-spacing:.1em;margin-bottom:8px}.mini-book span{font:700 10px Kalam,cursive}
+.binder-sticker{top:41%;right:31%;font:700 40px Kalam,cursive;color:#a4b9dd;--tilt:16deg}
+.tiny-rupee{top:91%;left:18%;font:700 30px Kalam,cursive;color:#d38b73;--tilt:-12deg}
+@media(max-width:760px){
+ .ca-float-layer{opacity:.88}
+ .sticker-calc{left:-24px;top:15%;transform:scale(.8) translate3d(0,var(--scroll-shift,0px),0) rotate(var(--tilt,0deg))}
+ .sticky-tax{left:-36px;top:43%;transform:scale(.82) translate3d(0,var(--scroll-shift,0px),0) rotate(var(--tilt,0deg))}
+ .rupee-sticker{right:2%;top:23%;font-size:42px}
+ .mini-ledger{right:-38px;top:72%;transform:scale(.82) translate3d(0,var(--scroll-shift,0px),0) rotate(var(--tilt,0deg))}
+ .itr-folder{right:5%;top:12%;transform:scale(.82) translate3d(0,var(--scroll-shift,0px),0) rotate(var(--tilt,0deg))}
+ .pencil-sticker{left:2%;top:82%}.exam-slip{right:-28px;top:51%;transform:scale(.82) translate3d(0,var(--scroll-shift,0px),0) rotate(var(--tilt,0deg))}
+ .coffee-sticker{left:4%;top:88%}.abacus-sticker{left:31%;top:29%}.sticky-star{left:0;top:61%}.calculator-tape{right:2%;top:7%}.mini-book{right:3%;top:83%}.binder-sticker{right:12%;top:40%}
+ .highlighter-sticker,.paperclip-sticker,.tiny-rupee{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ca-doodle{will-change:auto}}
