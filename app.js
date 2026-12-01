@@ -1,6 +1,6 @@
 const PUZZLES=[
  {title:"The First Little Check",difficulty:"A warm-up · Easy",fen:"7k/8/5KQ1/8/8/8/8/8 w - - 0 1",solution:"g6g7",prompt:"White to move. Find the move that checkmates the black king in one."},
- {title:"A Queen-Sized Idea",difficulty:"Easy · Look for the net",fen:"7k/5K2/8/4Q3/8/8/8/8 w - - 0 1",solution:"e5g7",prompt:"White to move. The queen has one lovely finishing square. Checkmate in one."},
+ {title:"A Queen-Sized Idea",difficulty:"Easy · Look for the net",fen:"7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",solution:"g5g7",prompt:"White to move. The queen has one lovely finishing square. Checkmate in one."},
  {title:"The Corner Surprise",difficulty:"Getting trickier · Medium",fen:"7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",solution:"f7f8",prompt:"White to move. Use the king's support and find checkmate in one."},
  {title:"The Little Net",difficulty:"A sharper eye · Medium–Hard",fen:"k7/2K5/1Q6/8/8/8/8/8 w - - 0 1",solution:"b6b8",prompt:"White to move. The black king is in the corner. Find the protected checking square: mate in one."},
  {title:"The Last Page",difficulty:"Final challenge · Hard",fen:"8/8/8/8/6Q1/8/5K2/7k w - - 0 1",solution:"g4g2",prompt:"White to move. The king and queen must work together. Checkmate in one."}
