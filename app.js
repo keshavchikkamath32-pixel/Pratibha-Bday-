@@ -80,12 +80,18 @@ function squareClick(sq){
  if(piece&&piece.color===userColor){selected=sq;legalTargets=game.moves({square:sq,verbose:true});renderBoard();return;}
  selected=null;legalTargets=[];renderBoard();
 }
-function wrongMove(){document.getElementById("feedback").textContent="Legal move, but not the move in this combination. Reset the position and calculate again.";selected=null;legalTargets=[];renderBoard();}
+function wrongMove(from,to,move){
+ game.move({from,to,promotion:move.promotion||"q"});
+ selected=null;legalTargets=[];renderBoard();
+ document.getElementById("feedback").textContent="That move is legal, but it breaks the combination. Resetting the position…";
+ document.getElementById("sideToMove").textContent="TRY AGAIN";
+ blackTimer=setTimeout(()=>loadPuzzle(active),900);
+}
 function attemptMove(from,to){
  const p=PUZZLES[active],expectedMove=p.moves[ply];
  const move=legalTargets.find(m=>m.to===to&&m.from===from);
  if(!move)return;
- if(!expectedMove||move.from!==expectedMove.from||move.to!==expectedMove.to||(move.promotion||undefined)!==expectedMove.promotion){wrongMove();return;}
+ if(!expectedMove||move.from!==expectedMove.from||move.to!==expectedMove.to||(move.promotion||undefined)!==expectedMove.promotion){wrongMove(from,to,move);return;}
  game.move({from,to,promotion:move.promotion||"q"});ply++;selected=null;legalTargets=[];renderBoard();
  if(game.isCheckmate()){solvePuzzle();return;}
  document.getElementById("feedback").textContent=expectedMove.san+" — good. Now read the reply.";
