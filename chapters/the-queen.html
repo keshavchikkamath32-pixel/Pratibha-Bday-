@@ -39,41 +39,71 @@
 .queen-paper a{color:inherit}
 @media(max-width:700px){.queen-lead-grid{grid-template-columns:1fr}.queen-photo{min-height:230px;grid-row:1}.queen-columns{grid-template-columns:1fr;gap:14px}.queen-column+.queen-column{border-left:0;border-top:1px solid #b9b1a3;padding:14px 0 0}.queen-edition{font-size:8px;letter-spacing:1px}.queen-nameplate{letter-spacing:-1.5px}.queen-footerline{font-size:8px}}
 
-/* Vintage newspaper collage: printed columns + bold woodcut chess-piece cutouts */
+/* Scrapbook collage inspired by the reference: torn newsprint + bold chess engravings */
 body[data-chapter="1"]{
-  position:relative;isolation:isolate;background-color:#e7e0d2;
+  position:relative;isolation:isolate;
+  background:#e7dfd0;
   background-image:radial-gradient(#b9ad98 .65px,transparent .65px);
-  background-size:6px 6px
+  background-size:6px 6px;
 }
 body[data-chapter="1"]::before,
 body[data-chapter="1"]::after{
-  position:fixed;z-index:-1;display:block;overflow:hidden;
-  color:#211f1b;background-color:#f4eedf;border:1px solid #b8ad99;
-  box-shadow:4px 6px 0 #5e514033,9px 13px 24px #241c1426;
+  content:"";
+  position:fixed;z-index:-1;display:block;pointer-events:none;
+  background-color:#f3eedf;
+  border:1px solid #b9ae9b;
+  box-shadow:4px 7px 0 #5e514033,10px 14px 25px #241c1426;
   background-image:
-    linear-gradient(90deg,transparent 32.8%,#9e9586 33%,transparent 33.5%,transparent 66%,#9e9586 66.3%,transparent 66.8%),
-    repeating-linear-gradient(0deg,transparent 0 5px,#9e9586 5px 5.7px,transparent 5.7px 8px),
-    radial-gradient(#746b5d .5px,transparent .7px);
-  background-size:100% 100%,100% 100%,3px 3px;
-  clip-path:polygon(2% 0,98% 1%,100% 96%,94% 98%,87% 96%,78% 100%,69% 97%,59% 100%,49% 97%,39% 100%,29% 97%,19% 100%,9% 97%,0 96%)
+    repeating-linear-gradient(0deg,transparent 0 4px,#514b42 4px 4.7px,transparent 4.7px 6px),
+    repeating-linear-gradient(90deg,transparent 0 31%,#b5aa97 31.2% 31.7%,transparent 32% 64%,#b5aa97 64.2% 64.7%,transparent 65%);
+  clip-path:polygon(2% 0,98% 1%,100% 95%,94% 98%,87% 96%,78% 100%,69% 97%,59% 100%,49% 97%,39% 100%,29% 97%,19% 100%,9% 97%,0 96%);
 }
 body[data-chapter="1"]::before{
-  content:"THE DAILY CHRONICLE     1926     SPECIAL EDITION";
-  left:1.5vw;top:18vh;width:clamp(150px,18vw,245px);height:365px;
-  padding:12px 9px;box-sizing:border-box;
-  font:900 9px/1.5 Georgia,serif;letter-spacing:.5px;text-align:center;
-  text-shadow:0 13px 0 #28231d,0 26px 0 #28231d,0 39px 0 #28231d,0 52px 0 #28231d,0 65px 0 #28231d,0 78px 0 #28231d,0 91px 0 #28231d,0 104px 0 #28231d,0 117px 0 #28231d,0 130px 0 #28231d,0 143px 0 #28231d,0 156px 0 #28231d,0 169px 0 #28231d;
-  transform:rotate(-5deg)
+  width:clamp(160px,20vw,260px);height:390px;left:1.5vw;top:15vh;
+  transform:rotate(-5deg);
 }
 body[data-chapter="1"]::after{
-  content:"♞  ♛  ♝  ♜";
-  right:1.5vw;top:47vh;width:clamp(150px,18vw,235px);height:325px;
-  box-sizing:border-box;padding:12px 5px 0;
-  font:clamp(48px,7vw,88px)/2.3 "DejaVu Sans","Segoe UI Symbol",serif;
-  letter-spacing:-12px;text-align:center;white-space:normal;
-  text-shadow:0 2px 0 #1a1916,1px 0 0 #1a1916;
-  transform:rotate(5deg)
+  width:clamp(165px,20vw,255px);height:365px;right:1.4vw;top:45vh;
+  transform:rotate(5deg);
 }
+.queen-collage{
+  position:relative;z-index:0;max-width:1160px;height:0;margin:0 auto;
+  pointer-events:none;
+}
+.queen-clipping{
+  position:absolute;overflow:hidden;box-sizing:border-box;
+  color:#171613;background:#f5f0e4;border:1px solid #b9ae9b;
+  box-shadow:4px 7px 0 #53483830,8px 12px 22px #211a1425;
+  padding:12px 10px;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 5px,#4c473f 5px 5.6px,transparent 5.6px 7px),
+    repeating-linear-gradient(90deg,transparent 0 32%,#aaa08f 32.2% 32.6%,transparent 33% 66%,#aaa08f 66.2% 66.6%,transparent 67%);
+  clip-path:polygon(1% 0,99% 1%,100% 95%,91% 98%,82% 96%,72% 100%,62% 97%,52% 100%,42% 97%,32% 100%,22% 97%,12% 99%,0 96%);
+}
+.queen-clipping::before{
+  content:"THE CHECKMATE CHRONICLE";
+  display:block;text-align:center;white-space:nowrap;
+  font:900 9px/1 Georgia,serif;letter-spacing:1px;
+  padding-bottom:7px;margin-bottom:8px;border-bottom:3px double #27231e;
+  background:#f5f0e4;
+}
+.queen-clipping::after{
+  display:block;text-align:center;background:#f5f0e4;
+  font:900 112px/.95 "DejaVu Sans","Segoe UI Symbol",serif;
+  color:#111;letter-spacing:-9px;text-shadow:2px 1px 0 #111;
+}
+.queen-clipping-left{
+  left:0;top:95px;width:190px;height:300px;transform:rotate(-7deg);
+}
+.queen-clipping-left::after{content:"♞";padding-top:25px}
+.queen-clipping-right{
+  right:0;top:330px;width:190px;height:285px;transform:rotate(7deg);
+}
+.queen-clipping-right::after{content:"♛";padding-top:18px;font-size:125px}
+.queen-clipping-bottom{
+  left:4%;top:690px;width:165px;height:230px;transform:rotate(4deg);
+}
+.queen-clipping-bottom::after{content:"♝";padding-top:8px;font-size:100px}
 .queen-paper{z-index:1}
 .queen-paper:after{
   content:"✂";position:absolute;right:-15px;top:24px;width:34px;height:34px;
@@ -82,8 +112,13 @@ body[data-chapter="1"]::after{
   transform:rotate(13deg);box-shadow:1px 2px 0 #25252520
 }
 @media(max-width:760px){
-  body[data-chapter="1"]::before{left:-78px;top:19vh;width:160px;height:210px;opacity:.72}
-  body[data-chapter="1"]::after{right:-82px;top:57vh;width:165px;height:220px;opacity:.72;font-size:58px}
+  body[data-chapter="1"]::before{left:-90px;top:15vh;width:150px;height:240px;opacity:.75}
+  body[data-chapter="1"]::after{right:-95px;top:55vh;width:155px;height:250px;opacity:.75}
+  .queen-clipping-left{left:-28px;top:85px;width:100px;height:180px;opacity:.8}
+  .queen-clipping-left::after{font-size:72px}
+  .queen-clipping-right{right:-30px;top:390px;width:105px;height:180px;opacity:.8}
+  .queen-clipping-right::after{font-size:76px}
+  .queen-clipping-bottom{display:none}
   .queen-paper:after{right:-7px;top:13px;width:27px;height:27px}
 }
 
@@ -94,6 +129,7 @@ body[data-chapter="1"]::after{
 <header class="topbar"><a class="logo" href="../index.html" style="text-decoration:none">little things, <span>big memories.</span></a><div class="topnote">chapter 02 ✂</div></header>
 <div class="locked-note" id="lockedNote"><div style="font-size:56px">🔒</div><h1>This page is still tucked away!</h1><p>Head back to the scrapbook and solve puzzle 2 to earn its key.</p><a class="btn" href="../index.html?locked=1">Back to the puzzles</a></div>
 <main id="chapterContent" hidden>
+<div class="queen-collage" aria-hidden="true"><div class="queen-clipping queen-clipping-left"></div><div class="queen-clipping queen-clipping-right"></div><div class="queen-clipping queen-clipping-bottom"></div></div>
 <div class="queen-paper">
 <header class="queen-masthead">
 <div class="queen-edition"><span>THE CHECKMATE CHRONICLE</span><span>Birthday Special · No. 03</span><span>03 December 2026</span></div>
