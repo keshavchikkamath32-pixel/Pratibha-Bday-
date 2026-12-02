@@ -16,7 +16,8 @@ const chapters=[
  {title:"The Memories",url:"chapters/the-memories.html",desc:"Moments worth keeping close.",label:"the keepsakes"},
  {title:"The Unwritten Chapter",url:"chapters/unwritten.html",desc:"A birthday letter for you.",label:"open last"}
 ];
-let unlocked=readKeys(),active=0,game=null,selected=null,legalTargets=[],ply=0,hintOpen=false,blackTimer=null,userColor="w";
+// TEMPORARY EDITING MODE: all five chapters are open while the scrapbook is being built.
+let unlocked=Array(5).fill(true),active=0,game=null,selected=null,legalTargets=[],ply=0,hintOpen=false,blackTimer=null,userColor="w";
 function readKeys(){try{const a=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.from({length:5},(_,i)=>!!a[i]);}catch{return Array(5).fill(false)}}
 function saveKeys(){localStorage.setItem(STORAGE,JSON.stringify(unlocked));}
 function preparePuzzle(p){
