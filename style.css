@@ -574,3 +574,23 @@ body{background-color:#eee2d0;background-image:linear-gradient(90deg,#e4d4be 1px
 @media(max-width:760px){
   .pratibha-scrapbook{background-size:76px 76px;background-position:0 0,38px 38px}
 }
+
+
+/* DEC 02 — warm, high-contrast lettering on the blue/white board */
+.pratibha-scrapbook .scrap-logo,
+.pratibha-scrapbook .scrap-introline,
+.pratibha-scrapbook .scrap-date,
+.pratibha-scrapbook .scrap-kicker,
+.pratibha-scrapbook .scrap-section-heading h2,
+.pratibha-scrapbook .scrap-gallery-heading h2,
+.pratibha-scrapbook .scrap-section-heading p,
+.pratibha-scrapbook .gallery-aside,
+.pratibha-scrapbook .scrap-bottom-nav,
+.pratibha-scrapbook .scrap-bottom-nav a{color:#75434b}
+.pratibha-scrapbook .scrap-logo span,
+.pratibha-scrapbook .scrap-date b,
+.pratibha-scrapbook .scrap-kicker{color:#9a4d55}
+.pratibha-scrapbook .scrap-section-heading h2,
+.pratibha-scrapbook .scrap-gallery-heading h2{text-shadow:0 1px 0 #fffdf7}
+.pratibha-scrapbook .scrap-introline{border-color:#b47a7c}
+.pratibha-scrapbook .scrap-bottom-nav a{border-color:#b47a7c}
