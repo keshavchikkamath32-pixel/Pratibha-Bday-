@@ -500,3 +500,77 @@ body{background-color:#eee2d0;background-image:linear-gradient(90deg,#e4d4be 1px
  .scrap-last-note{padding:30px 17px 22px}
  .scrap-bottom-nav{font-size:7px;align-items:flex-start;flex-direction:column}
 }
+
+
+/* DEC 02 — make the scrapbook backdrop read as a real blue/white chessboard */
+.pratibha-scrapbook{
+  --scrap-ink:#183b56;
+  --scrap-blue:#8fb8d2;
+  --scrap-blue-deep:#315f7d;
+  --scrap-cream:#fffdf7;
+  color:var(--scrap-ink);
+  background-color:#fffdf7;
+  background-image:
+    linear-gradient(45deg,#8fb8d2 25%,transparent 25%,transparent 75%,#8fb8d2 75%),
+    linear-gradient(45deg,#8fb8d2 25%,#fffdf7 25%,#fffdf7 75%,#8fb8d2 75%);
+  background-size:104px 104px;
+  background-position:0 0,52px 52px;
+  background-attachment:fixed;
+}
+.pratibha-scrapbook:before{
+  opacity:.08;
+  background-image:radial-gradient(#315f7d 0.7px,transparent 1px);
+  background-size:9px 9px;
+}
+.scrap-topbar,.scrap-introline,.scrap-bottom-nav{color:#234c68}
+.scrap-logo{color:#173e5a}
+.scrap-logo span,.title-period{color:#bd5961}
+.scrap-date{color:#315f7d}
+.scrap-date b{color:#a94f59}
+.scrap-introline{border-color:#527e9a}
+.scrap-hero{
+  background:#fffdf7;
+  border:1px solid #b8cbd5;
+  box-shadow:6px 7px 0 #315f7d30,0 18px 35px #183b561c;
+}
+.scrap-photo-side{background:#dceaf2;border-color:#9bbbd0}
+.scrap-photo-placeholder{color:#234e6a}
+.scrap-photo-placeholder small{color:#526d7d}
+.polaroid-caption,.photo-side-note{color:#315f7d}
+.scrap-hero-copy h1{color:#173e5a}
+.scrap-kicker{color:#a84f59}
+.scrap-subtitle{color:#315f7d}
+.scrap-paragraph{color:#344f60}
+.scrap-signoff{color:#9d4f55}
+.scrap-stamp{color:#a64d56;border-color:#bd7276}
+.scrap-section-heading h2,.scrap-gallery-heading h2{color:#173e5a}
+.scrap-section-heading p,.gallery-aside{color:#365d73}
+.scrap-note{
+  box-shadow:3px 5px 0 #315f7d25,0 9px 17px #183b5618;
+}
+.note-yellow{background:#fff0bd}
+.note-pink{background:#f5d9d6}
+.note-green{background:#e0eadb}
+.note-index{color:#526274}
+.note-doodle{color:#a44f58}
+.scrap-note h3{color:#173e5a}
+.scrap-note p{color:#344e5f}
+.scrap-note small{color:#655b50}
+.scrap-gallery{
+  background:#d8e8f0;
+  border-color:#9db9c9;
+  box-shadow:inset 0 0 0 7px #f8fcfd;
+}
+.mini-polaroid p{color:#31566e}
+.gallery-sticker{background:#f5dfa0;color:#594a32}
+.scrap-last-note{background:#fff2c9;box-shadow:4px 6px 0 #315f7d35}
+.scrap-last-note>p{color:#244b63}
+.scrap-last-note strong{color:#a64f58}
+.scrap-last-note small{color:#5e6870}
+.scrap-bottom-nav{color:#234c68}
+.scrap-bottom-nav a{border-color:#527e9a}
+.pratibha-scrapbook .footer{border-color:#789db2;color:#31566e}
+.pratibha-scrapbook .locked-note{background:#fffdf7;color:#183b56}
+@media(max-width:760px){
+  .pratibha-scrapbook{background-size:76px 76px;background-position:0 0,38px 38px}
+}
