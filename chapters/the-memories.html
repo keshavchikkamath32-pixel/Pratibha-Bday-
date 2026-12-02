@@ -1,1 +1,106 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8e9d8"><title>The Memories · Pratibha's Scrapbook</title><link rel="stylesheet" href="../style.css"><script src="../chapter.js" defer></script></head><body data-chapter="3"><div class="wrap"><header class="topbar"><a class="logo" href="../index.html" style="text-decoration:none">little things, <span>big memories.</span></a><div class="topnote">chapter 04 ✂</div></header><div class="locked-note" id="lockedNote"><div style="font-size:56px">🔒</div><h1>This page is still tucked away!</h1><p>Head back to the scrapbook and solve puzzle 4 to earn its key.</p><a class="btn" href="../index.html?locked=1">Back to the puzzles</a></div><main class="chapter-page" id="chapterContent" hidden><a class="backlink" href="../index.html#chapters">← Back to all five pages</a><article class="chapter-paper"><div class="paperclip"></div><div class="chapter-mark">📸</div><div class="tag">A page waiting for moments</div><h1>The Memories</h1><p class="chapter-copy">Some memories are big milestones. Others are tiny, ordinary moments that become favourites later. This page is reserved for the photographs, inside jokes and little stories that deserve a place in your scrapbook.</p><p class="scribble">Photo spots and personal messages can be added here when they're ready.</p><div style="margin-top:35px;border-top:1px dashed #decdb5;padding-top:18px;font:16px Kalam,cursive;color:#d96e59">A page from your birthday scrapbook · 03 December</div></article><p style="text-align:center"><a class="btn secondary" href="../index.html#chapters">Back to the scrapbook</a></p></main><footer class="footer"><span>Made with care, just for you ♡</span><span>Pratibha · chapter 04</span></footer></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3e6d3">
+<title>The Memory Balance Sheet · Pratibha's Scrapbook</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../chapter.js" defer></script>
+<style>
+.memory-ledger{--ink:#30291f;--muted:#766b5c;--line:#d8c8ad;max-width:1120px;margin:28px auto 34px;padding:clamp(18px,4vw,42px);background:#f7efdf;color:var(--ink);border:1px solid #d7c5a7;box-shadow:0 14px 38px #513b241c;position:relative;overflow:hidden}
+.memory-ledger:before{content:"";position:absolute;inset:10px;border:1px solid #dfd0b8;pointer-events:none}
+.ledger-head{text-align:center;position:relative;padding:8px 12px 22px;border-bottom:3px double #8f8069}
+.ledger-kicker{font:700 11px/1.5 Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#947b58}
+.ledger-head h1{font:700 clamp(34px,6vw,66px)/.98 Georgia,serif;letter-spacing:-.045em;margin:12px 0 9px;color:#34291d}
+.ledger-sub{font:italic 17px Georgia,serif;color:#75634c}
+.ledger-stamp{display:inline-block;border:1px solid #b46f55;color:#a45f49;padding:6px 12px;transform:rotate(-3deg);font:700 10px Georgia,serif;letter-spacing:.16em;margin-top:17px}
+.audit-note{max-width:800px;margin:22px auto 24px;padding:17px 22px;background:#efe2ca;border-left:4px solid #b9785e;font:italic 17px/1.55 Georgia,serif;text-align:center;position:relative}
+.audit-note strong{font-style:normal;color:#9b5e49}
+.ledger-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative}
+.ledger-side{border:1px solid var(--line);background:#fbf6ec;padding:15px 15px 18px;min-width:0}
+.side-title{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #8f8069;padding:0 2px 10px;margin-bottom:12px}
+.side-title h2{font:700 25px Georgia,serif;margin:0}
+.side-title span{font:700 10px Georgia,serif;letter-spacing:.16em;color:#927b5d}
+.dr .side-title h2{color:#a45f49}.cr .side-title h2{color:#627b62}
+.entry-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entry{border:1px solid #e1d5c2;background:#fffaf1;padding:7px;min-width:0}
+.photo-slot{aspect-ratio:4/3;border:1px dashed #bba98d;background:repeating-linear-gradient(135deg,#f3eadb,#f3eadb 8px,#f8f1e6 8px,#f8f1e6 16px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#9a896f;text-align:center}
+.photo-slot b{font:700 9px Georgia,serif;letter-spacing:.13em}
+.photo-slot small{font:italic 11px Georgia,serif}
+.entry-caption{font:italic 12px/1.3 Georgia,serif;text-align:center;margin:7px 1px 2px;color:#5f5345;min-height:30px}
+.entry-no{font:700 9px Georgia,serif;letter-spacing:.1em;color:#a28e70;text-align:right}
+.ledger-total{border-top:3px double #8f8069;margin-top:15px;padding:11px 2px 0;display:flex;justify-content:space-between;gap:8px;font:700 12px Georgia,serif;letter-spacing:.08em}
+.dr .ledger-total{color:#a45f49}.cr .ledger-total{color:#627b62}
+.balance-result{margin:22px auto 0;max-width:760px;border:3px double #8f8069;padding:20px;text-align:center;background:#f1e5d0;position:relative}
+.balance-result .tiny{font:700 10px Georgia,serif;letter-spacing:.2em;color:#8a7558}
+.balance-result h2{font:700 clamp(32px,5vw,49px) Georgia,serif;margin:7px 0;color:#52694f}
+.balance-result p{font:italic 15px/1.5 Georgia,serif;margin:5px 0;color:#655744}
+.audit-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px dashed #cbb99d;margin-top:22px;padding-top:13px;font:italic 12px Georgia,serif;color:#82735d}
+@media(max-width:680px){.ledger-columns{grid-template-columns:1fr}.entry-list{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-ledger{margin:18px auto;padding:17px}.ledger-head h1{font-size:39px}}
+</style>
+</head>
+<body data-chapter="3">
+<div class="wrap">
+<header class="topbar"><a class="logo" href="../index.html" style="text-decoration:none">little things, <span>big memories.</span></a><div class="topnote">chapter 04 ✂</div></header>
+<div class="locked-note" id="lockedNote"><div style="font-size:56px">🔒</div><h1>This page is still tucked away!</h1><p>Head back to the scrapbook and solve puzzle 4 to earn its key.</p><a class="btn" href="../index.html?locked=1">Back to the puzzles</a></div>
+<main class="chapter-page" id="chapterContent" hidden>
+<a class="backlink" href="../index.html#chapters">← Back to all five pages</a>
+<section class="memory-ledger">
+ <header class="ledger-head">
+  <div class="ledger-kicker">Pratibha & Co. · Personal Accounts Department</div>
+  <h1>The Memory<br>Balance Sheet</h1>
+  <div class="ledger-sub">A lifetime of transactions, audited with love</div>
+  <div class="ledger-stamp">100% HEART-AUDITED · NO CASH VALUE</div>
+ </header>
+ <div class="audit-note">After a very serious audit, we found that every moment <strong>debited from life</strong> has been <strong>credited to the memory account</strong>. Some expenses were silly, some investments made absolutely no financial sense… but the returns? <strong>Priceless.</strong></div>
+ <div class="ledger-columns">
+  <section class="ledger-side dr">
+   <div class="side-title"><h2>DEBIT (Dr.)</h2><span>WHAT LIFE SPENT</span></div>
+   <div class="entry-list">
+    <div class="entry"><div class="entry-no">VOUCHER 01</div><div class="photo-slot"><b>PHOTO SLOT 01</b><small>Drop a picture here</small></div><div class="entry-caption">Unplanned adventures</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 02</div><div class="photo-slot"><b>PHOTO SLOT 02</b><small>Drop a picture here</small></div><div class="entry-caption">Uncontrollable laughter</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 03</div><div class="photo-slot"><b>PHOTO SLOT 03</b><small>Drop a picture here</small></div><div class="entry-caption">Random little celebrations</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 04</div><div class="photo-slot"><b>PHOTO SLOT 04</b><small>Drop a picture here</small></div><div class="entry-caption">Questionable decisions</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 05</div><div class="photo-slot"><b>PHOTO SLOT 05</b><small>Drop a picture here</small></div><div class="entry-caption">Too many photographs</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 06</div><div class="photo-slot"><b>PHOTO SLOT 06</b><small>Drop a picture here</small></div><div class="entry-caption">Conversations that went nowhere</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 07</div><div class="photo-slot"><b>PHOTO SLOT 07</b><small>Drop a picture here</small></div><div class="entry-caption">Last-minute plans</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 08</div><div class="photo-slot"><b>PHOTO SLOT 08</b><small>Drop a picture here</small></div><div class="entry-caption">The beautiful chaos</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 09</div><div class="photo-slot"><b>PHOTO SLOT 09</b><small>Drop a picture here</small></div><div class="entry-caption">Moments we can't recreate</div></div>
+    <div class="entry"><div class="entry-no">VOUCHER 10</div><div class="photo-slot"><b>PHOTO SLOT 10</b><small>Drop a picture here</small></div><div class="entry-caption">A little bit of everything</div></div>
+   </div>
+   <div class="ledger-total"><span>TOTAL DEBIT</span><span>ALL THE GOOD TIMES</span></div>
+  </section>
+  <section class="ledger-side cr">
+   <div class="side-title"><h2>CREDIT (Cr.)</h2><span>WHAT STAYED FOREVER</span></div>
+   <div class="entry-list">
+    <div class="entry"><div class="entry-no">RECEIPT 01</div><div class="photo-slot"><b>PHOTO SLOT 11</b><small>Drop a picture here</small></div><div class="entry-caption">Stories worth retelling</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 02</div><div class="photo-slot"><b>PHOTO SLOT 12</b><small>Drop a picture here</small></div><div class="entry-caption">Friends who feel like home</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 03</div><div class="photo-slot"><b>PHOTO SLOT 13</b><small>Drop a picture here</small></div><div class="entry-caption">Inside jokes for life</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 04</div><div class="photo-slot"><b>PHOTO SLOT 14</b><small>Drop a picture here</small></div><div class="entry-caption">A camera roll full of joy</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 05</div><div class="photo-slot"><b>PHOTO SLOT 15</b><small>Drop a picture here</small></div><div class="entry-caption">Unexpected happy moments</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 06</div><div class="photo-slot"><b>PHOTO SLOT 16</b><small>Drop a picture here</small></div><div class="entry-caption">The people who showed up</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 07</div><div class="photo-slot"><b>PHOTO SLOT 17</b><small>Drop a picture here</small></div><div class="entry-caption">Memories on repeat</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 08</div><div class="photo-slot"><b>PHOTO SLOT 18</b><small>Drop a picture here</small></div><div class="entry-caption">Little things, big feelings</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 09</div><div class="photo-slot"><b>PHOTO SLOT 19</b><small>Drop a picture here</small></div><div class="entry-caption">Moments that made us us</div></div>
+    <div class="entry"><div class="entry-no">RECEIPT 10</div><div class="photo-slot"><b>PHOTO SLOT 20</b><small>Drop a picture here</small></div><div class="entry-caption">Memories with no expiry date</div></div>
+   </div>
+   <div class="ledger-total"><span>TOTAL CREDIT</span><span>THE PRICELESS RETURNS</span></div>
+  </section>
+ </div>
+ <div class="balance-result">
+  <div class="tiny">THE FINAL AUDIT · 03 DECEMBER</div>
+  <h2>BOOKS BALANCED.</h2>
+  <p><strong>Assets:</strong> A ridiculous number of happy memories</p>
+  <p><strong>Liabilities:</strong> Unfinished conversations &amp; pending reunions</p>
+  <p><strong>Net worth:</strong> Richer than any bank account could ever make us.</p>
+  <p style="font-size:18px;color:#9b624d;margin-top:12px">“No depreciation applicable. These memories only appreciate with time.”</p>
+ </div>
+ <div class="audit-footer"><span>Prepared with love, not accounting software ♡</span><span>Auditor's signature: The people in these pictures</span></div>
+</section>
+<p style="text-align:center"><a class="btn secondary" href="../index.html#chapters">Back to the scrapbook</a></p>
+</main>
+<footer class="footer"><span>Made with care, just for you ♡</span><span>Pratibha · chapter 04</span></footer>
+</div>
+</body>
+</html>
