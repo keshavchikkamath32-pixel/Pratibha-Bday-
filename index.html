@@ -8,22 +8,14 @@
 </head><body>
 <div class="wrap">
 <div class="ca-float-layer" aria-hidden="true">
- <div class="ca-doodle sticker-calc" data-speed="-0.10"><small>CASIO</small><b>123456</b><span>＋　－　×　÷</span></div>
- <div class="ca-doodle sticky-tax" data-speed="0.075"><small>TO DO ✎</small><b>Revise tax</b><i>Accounts</i><i>Audit</i><i>Law</i></div>
- <div class="ca-doodle rupee-sticker" data-speed="-0.055">₹</div>
- <div class="ca-doodle mini-ledger" data-speed="0.12"><b>Dr.</b><b>Cr.</b><hr><hr><hr><small>BALANCE B/F</small></div>
- <div class="ca-doodle itr-folder" data-speed="-0.085"><small>INCOME TAX</small><strong>ITR</strong><span>ASSESSMENT YEAR<br>2026–27</span></div>
- <div class="ca-doodle pencil-sticker" data-speed="0.065"></div>
- <div class="ca-doodle paperclip-sticker" data-speed="-0.09"></div>
- <div class="ca-doodle highlighter-sticker" data-speed="0.08"><span></span></div>
- <div class="ca-doodle exam-slip" data-speed="-0.07"><small>ADMIT CARD</small><b>CA FOUNDATION</b><span>ROLL NO. 0303</span><i>✳</i></div>
- <div class="ca-doodle coffee-sticker" data-speed="0.11"><span>☕</span><small>ONE MORE<br>CHAPTER</small></div>
- <div class="ca-doodle abacus-sticker" data-speed="-0.06"><i></i><i></i><i></i><i></i><i></i></div>
- <div class="ca-doodle sticky-star" data-speed="0.09">★<small>YOU GOT THIS</small></div>
- <div class="ca-doodle calculator-tape" data-speed="-0.12">2 + 2 = 4<br>4 + 4 = 8<br>8 + 8 = 16</div>
- <div class="ca-doodle mini-book" data-speed="0.07"><b>ACCOUNTING</b><span>little by little<br>page by page</span></div>
- <div class="ca-doodle binder-sticker" data-speed="-0.08">✿</div>
- <div class="ca-doodle tiny-rupee" data-speed="0.13">₹</div>
+ <div class="ca-doodle sticker-calc" data-speed="-0.018"><small>CASIO</small><b>123456</b><span>＋　－　×　÷</span></div>
+ <div class="ca-doodle sticky-tax" data-speed="0.022"><small>TO DO ✎</small><b>Revise tax</b><i>Accounts</i><i>Audit</i><i>Law</i></div>
+ <div class="ca-doodle abacus-sticker" data-speed="-0.015"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="ca-doodle pencil-sticker" data-speed="0.02"></div>
+ <div class="ca-doodle itr-folder" data-speed="0.018"><small>INCOME TAX</small><strong>ITR</strong><span>ASSESSMENT YEAR<br>2026–27</span></div>
+ <div class="ca-doodle calculator-tape" data-speed="-0.02">2 + 2 = 4<br>4 + 4 = 8<br>8 + 8 = 16</div>
+ <div class="ca-doodle exam-slip" data-speed="0.015"><small>ADMIT CARD</small><b>CA FOUNDATION</b><span>ROLL NO. 0303</span><i>✳</i></div>
+ <div class="ca-doodle mini-ledger" data-speed="-0.018"><b>Dr.</b><b>Cr.</b><hr><hr><hr><small>BALANCE B/F</small></div>
 </div><header class="topbar"><div class="logo">little things, <span>big memories.</span></div><div class="topnote">made just for you ✂</div></header>
 <main>
 <section class="hero">
@@ -39,6 +31,6 @@
 </main></div>
 <div id="lockedToast" hidden style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29313d;color:white;padding:12px 18px;border-radius:99px;z-index:5">That page is still tucked away. Earn its key first! ♡</div>
 <script>
-(()=>{const layer=document.querySelector('.ca-float-layer');if(!layer)return;let ticking=false;const move=()=>{const y=window.scrollY||0;layer.querySelectorAll('[data-speed]').forEach(el=>el.style.setProperty('--scroll-shift',(y*Number(el.dataset.speed)).toFixed(1)+'px'));ticking=false};window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(move);ticking=true}},{passive:true});move()})();
+(()=>{const layer=document.querySelector('.ca-float-layer');if(!layer)return;let ticking=false;const move=()=>{const y=window.scrollY||0;layer.querySelectorAll('[data-speed]').forEach(el=>{const shift=Math.max(-22,Math.min(22,y*Number(el.dataset.speed)));el.style.setProperty('--scroll-shift',shift.toFixed(1)+'px')});ticking=false};window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(move);ticking=true}},{passive:true});move()})();
 </script>
 </body></html>
