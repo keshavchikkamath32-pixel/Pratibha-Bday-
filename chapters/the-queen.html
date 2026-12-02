@@ -39,89 +39,82 @@
 .queen-paper a{color:inherit}
 @media(max-width:700px){.queen-lead-grid{grid-template-columns:1fr}.queen-photo{min-height:230px;grid-row:1}.queen-columns{grid-template-columns:1fr;gap:14px}.queen-column+.queen-column{border-left:0;border-top:1px solid #b9b1a3;padding:14px 0 0}.queen-edition{font-size:8px;letter-spacing:1px}.queen-nameplate{letter-spacing:-1.5px}.queen-footerline{font-size:8px}}
 
-/* Scrapbook collage inspired by the reference: torn newsprint + bold chess engravings */
+/* Carefully layered newspaper cut-outs: visible at the margins, never over the article */
 body[data-chapter="1"]{
-  position:relative;isolation:isolate;
-  background:#e7dfd0;
-  background-image:radial-gradient(#b9ad98 .65px,transparent .65px);
-  background-size:6px 6px;
+  background-color:#e9e2d5;
+  background-image:radial-gradient(#b8ad9a .55px,transparent .55px);
+  background-size:7px 7px;
 }
-body[data-chapter="1"]::before,
-body[data-chapter="1"]::after{
-  content:"";
-  position:fixed;z-index:-1;display:block;pointer-events:none;
-  background-color:#f3eedf;
-  border:1px solid #b9ae9b;
-  box-shadow:4px 7px 0 #5e514033,10px 14px 25px #241c1426;
-  background-image:
-    repeating-linear-gradient(0deg,transparent 0 4px,#514b42 4px 4.7px,transparent 4.7px 6px),
-    repeating-linear-gradient(90deg,transparent 0 31%,#b5aa97 31.2% 31.7%,transparent 32% 64%,#b5aa97 64.2% 64.7%,transparent 65%);
-  clip-path:polygon(2% 0,98% 1%,100% 95%,94% 98%,87% 96%,78% 100%,69% 97%,59% 100%,49% 97%,39% 100%,29% 97%,19% 100%,9% 97%,0 96%);
-}
-body[data-chapter="1"]::before{
-  width:clamp(160px,20vw,260px);height:390px;left:1.5vw;top:15vh;
-  transform:rotate(-5deg);
-}
-body[data-chapter="1"]::after{
-  width:clamp(165px,20vw,255px);height:365px;right:1.4vw;top:45vh;
-  transform:rotate(5deg);
-}
-.queen-collage{
-  position:relative;z-index:0;max-width:1160px;height:0;margin:0 auto;
-  pointer-events:none;
-}
+.queen-stage{position:relative;isolation:isolate;max-width:1240px;margin:30px auto 36px;padding:1px 0}
+.queen-collage{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:visible}
 .queen-clipping{
-  position:absolute;overflow:hidden;box-sizing:border-box;
-  color:#171613;background-color:#f5f0e4;border:1px solid #b9ae9b;
-  box-shadow:4px 7px 0 #53483830,8px 12px 22px #211a1425;
-  padding:12px 10px 88px;
-  background-image:
-    linear-gradient(to bottom,#f5f0e4 0 64%,transparent 64%),
-    repeating-linear-gradient(0deg,transparent 0 2.6px,#38342e 2.6px 3.1px,transparent 3.1px 4.1px),
-    repeating-linear-gradient(90deg,transparent 0 31%,#a89e8d 31.2% 31.7%,transparent 32% 64%,#a89e8d 64.2% 64.7%,transparent 65%);
-  clip-path:polygon(1% 0,99% 1%,100% 95%,91% 98%,82% 96%,72% 100%,62% 97%,52% 100%,42% 97%,32% 100%,22% 97%,12% 99%,0 96%);
+  position:absolute;box-sizing:border-box;width:220px;height:330px;
+  padding:12px 12px 0;background:#f6f1e5;color:#211e19;
+  border:1px solid #b8ad9a;box-shadow:3px 5px 0 #5c50402b,8px 12px 22px #211a141c;
+  clip-path:polygon(1% 0,99% 1%,100% 95%,94% 97%,87% 96%,80% 100%,71% 97%,62% 100%,53% 97%,44% 100%,35% 97%,25% 100%,16% 97%,7% 99%,0 96%);
 }
-.queen-clipping::before{
-  content:"THE CHECKMATE CHRONICLE  ·  SPECIAL EDITION";
-  display:block;text-align:center;white-space:nowrap;
-  font:900 8px/1 Georgia,serif;letter-spacing:.8px;
-  padding-bottom:6px;margin-bottom:7px;border-bottom:3px double #27231e;
-  background:#f5f0e4;
+.queen-clipping-left{left:0;top:155px;transform:rotate(-5deg)}
+.queen-clipping-right{right:0;top:525px;transform:rotate(4deg)}
+.queen-clipping-head{
+  text-align:center;font:900 9px/1 Georgia,serif;letter-spacing:1px;
+  padding:4px 0 7px;border-bottom:3px double #26221c
 }
-.queen-clipping::after{
-  position:absolute;left:0;right:0;bottom:7px;height:100px;
-  display:block;text-align:center;background:transparent;
-  font:900 104px/.95 "DejaVu Sans","Segoe UI Symbol",serif;
-  color:#111;letter-spacing:-12px;text-shadow:2px 1px 0 #111;
+.queen-clipping-columns{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+  height:178px;margin-top:8px;overflow:hidden
 }
-.queen-clipping-left{
-  left:0;top:95px;width:190px;height:300px;transform:rotate(-7deg);
+.queen-clipping-columns span{
+  display:block;font:6px/1.45 Georgia,serif;text-align:justify;
+  color:#29251f;overflow:hidden;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,#49443c 3px 3.55px,transparent 3.55px 4.7px)
 }
-.queen-clipping-left::after{content:"♞  ♟";padding-top:4px}
-.queen-clipping-right{
-  right:0;top:330px;width:190px;height:285px;transform:rotate(7deg);
+.queen-clipping-piece{
+  height:112px;display:flex;align-items:center;justify-content:center;
+  margin-top:4px;border-top:1px solid #aaa08f;
+  background:linear-gradient(#f6f1e5,#eee7d8);
+  color:#171511;font:130px/.9 Georgia,"Times New Roman",serif;
+  text-shadow:1px 1px 0 #171511
 }
-.queen-clipping-right::after{content:"♛  ♝";padding-top:4px;font-size:106px}
-.queen-clipping-bottom{
-  left:4%;top:690px;width:165px;height:230px;transform:rotate(4deg);
+.queen-clipping-caption{
+  margin-top:-1px;text-align:center;font:italic 8px Georgia,serif;
+  letter-spacing:.4px;color:#514a40
 }
-.queen-clipping-bottom::after{content:"♜  ♟";padding-top:12px;font-size:88px}
-.queen-paper{z-index:1}
+.queen-paper{
+  position:relative;z-index:1;max-width:880px;margin:28px auto 42px;
+  padding:clamp(18px,4vw,42px);background:#f4f0e6;color:#201e1a;
+  border:1px solid #c8c0b1;box-shadow:0 12px 35px #17212a22;
+  font-family:Georgia,'Times New Roman',serif
+}
+.queen-paper:before{content:"";position:absolute;inset:7px;border:1px solid #d8d0c1;pointer-events:none}
 .queen-paper:after{
-  content:"✂";position:absolute;right:-15px;top:24px;width:34px;height:34px;
-  display:grid;place-items:center;background:#d7e3e5;color:#344b56;
-  border:1px dashed #71868b;border-radius:50%;font:18px Arial,sans-serif;
-  transform:rotate(13deg);box-shadow:1px 2px 0 #25252520
+  content:"";position:absolute;left:18px;right:18px;top:-7px;height:9px;
+  background:linear-gradient(135deg,transparent 0 8px,#f4f0e6 8px 16px) repeat-x;
+  background-size:20px 9px;opacity:.95
+}
+.queen-back{position:relative;z-index:2}
+@media(max-width:1120px){
+  .queen-stage{margin-left:14px;margin-right:14px}
+  .queen-clipping{width:160px;height:260px;opacity:.9}
+  .queen-clipping-left{left:-6px;top:165px}
+  .queen-clipping-right{right:-6px;top:570px}
+  .queen-clipping-columns{height:130px}
+  .queen-clipping-piece{height:85px;font-size:95px}
 }
 @media(max-width:760px){
-  body[data-chapter="1"]::before{left:-90px;top:15vh;width:150px;height:240px;opacity:.75}
-  body[data-chapter="1"]::after{right:-95px;top:55vh;width:155px;height:250px;opacity:.75}
-  .queen-clipping-left{left:-28px;top:85px;width:100px;height:180px;opacity:.8}
-  .queen-clipping-left::after{font-size:72px}
-  .queen-clipping-right{right:-30px;top:390px;width:105px;height:180px;opacity:.8}
-  .queen-clipping-right::after{font-size:76px}
-  .queen-clipping-bottom{display:none}
-  .queen-paper:after{right:-7px;top:13px;width:27px;height:27px}
+  .queen-stage{margin:14px 10px 28px}
+  .queen-clipping{width:112px;height:180px;padding:8px 7px 0;opacity:.5}
+  .queen-clipping-left{left:-8px;top:118px;transform:rotate(-7deg)}
+  .queen-clipping-right{right:-8px;top:620px;transform:rotate(6deg)}
+  .queen-clipping-head{font-size:6px;letter-spacing:.4px}
+  .queen-clipping-columns{height:88px;gap:3px;margin-top:5px}
+  .queen-clipping-columns span{font-size:4px}
+  .queen-clipping-piece{height:60px;font-size:67px}
+  .queen-clipping-caption{font-size:6px}
+  .queen-paper{margin:14px auto 28px}
+}
+@media(max-width:430px){
+  .queen-clipping-right{display:none}
+  .queen-clipping-left{left:-10px;top:130px;opacity:.38}
 }
 
 </style>
@@ -131,7 +124,21 @@ body[data-chapter="1"]::after{
 <header class="topbar"><a class="logo" href="../index.html" style="text-decoration:none">little things, <span>big memories.</span></a><div class="topnote">chapter 02 ✂</div></header>
 <div class="locked-note" id="lockedNote"><div style="font-size:56px">🔒</div><h1>This page is still tucked away!</h1><p>Head back to the scrapbook and solve puzzle 2 to earn its key.</p><a class="btn" href="../index.html?locked=1">Back to the puzzles</a></div>
 <main id="chapterContent" hidden>
-<div class="queen-collage" aria-hidden="true"><div class="queen-clipping queen-clipping-left"></div><div class="queen-clipping queen-clipping-right"></div><div class="queen-clipping queen-clipping-bottom"></div></div>
+<div class="queen-stage">
+<div class="queen-collage" aria-hidden="true">
+  <div class="queen-clipping queen-clipping-left">
+    <div class="queen-clipping-head">THE CHESS &amp; CULTURE GAZETTE</div>
+    <div class="queen-clipping-columns"><span>Latest reports from the world of chess and curious minds. A new generation learns to think ahead, one careful move at a time.</span><span>Across the board, patience and practice shape every decision. The smallest moves can lead to remarkable stories.</span><span>In today's special feature, we celebrate the people who pass on their love of the game.</span></div>
+    <div class="queen-clipping-piece">♞</div>
+    <div class="queen-clipping-caption">The knight · a clever move</div>
+  </div>
+  <div class="queen-clipping queen-clipping-right">
+    <div class="queen-clipping-head">THE DAILY CHECKMATE</div>
+    <div class="queen-clipping-columns"><span>People and pursuits worth remembering. Focus, discipline and kindness make their mark beyond the headlines.</span><span>Today's column celebrates quiet determination and the courage to keep working towards a goal.</span><span>Every great story begins with one decision to keep going.</span></div>
+    <div class="queen-clipping-piece">♛</div>
+    <div class="queen-clipping-caption">A queen's many moves</div>
+  </div>
+</div>
 <div class="queen-paper">
 <header class="queen-masthead">
 <div class="queen-edition"><span>THE CHECKMATE CHRONICLE</span><span>Birthday Special · No. 03</span><span>03 December 2026</span></div>
@@ -170,6 +177,7 @@ body[data-chapter="1"]::after{
 <footer class="queen-footerline"><span>Printed with admiration</span><span>One queen. Countless moves.</span><span>End of special edition</span></footer>
 </div>
 <div class="queen-back"><a class="btn secondary" href="../index.html#chapters">← Back to the scrapbook</a></div>
+</div>
 </main>
 <footer class="footer"><span>Made with care, just for you ♡</span><span>Pratibha · chapter 02</span></footer>
 </div>
