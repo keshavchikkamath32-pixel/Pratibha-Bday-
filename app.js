@@ -6,7 +6,9 @@ const PUZZLES = [
  {title:"The Last Combination",rating:2466,mate:6,fen:"r2qkb1r/ppp2ppp/1n6/4N3/3n4/1BNP4/PPP2PPP/R1Bb1RK1 w kq - 0 10",line:["Bxf7+","Ke7","Bg5+","Kd6","Ne4+","Kxe5","f4+","Kf5","Ng3+","Kg4","Bh5#"],hint:"A long forcing sequence. Keep checking, but don't rush: the knight and bishop coordinate to close the final escape square.",theme:"A king hunt"}
 ];
 
-const STORAGE="pratibha-scrapbook-keys-v1";
+const STORAGE="pratibha-scrapbook-keys-v2";
+// A browser refresh starts a fresh puzzle run and clears every earned key.
+if(performance.getEntriesByType("navigation")[0]?.type==="reload") localStorage.removeItem(STORAGE);
 const chapters=[
  {title:"The Strategist",url:"chapters/strategist.html",desc:"A note about the way your mind works.",label:"a little note"},
  {title:"The Queen",url:"chapters/the-queen.html",desc:"The person behind the chessboard.",label:"a portrait"}, {title:"The Memories",url:"chapters/the-memories.html",desc:"Moments worth keeping close.",label:"the keepsakes"},
