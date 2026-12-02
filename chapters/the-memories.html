@@ -28,9 +28,8 @@
 .photo-slot{aspect-ratio:4/3;border:1px dashed #bba98d;background:repeating-linear-gradient(135deg,#f3eadb,#f3eadb 8px,#f8f1e6 8px,#f8f1e6 16px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#9a896f;text-align:center}
 .photo-slot b{font:700 9px Georgia,serif;letter-spacing:.13em}
 .photo-slot small{font:italic 11px Georgia,serif}
-.memory-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #bba98d;background:#f3eadb}
+.memory-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid #bba98d;background:#f3eadb}
 
-.entry-no{font:700 9px Georgia,serif;letter-spacing:.1em;color:#a28e70;text-align:right}
 .ledger-total{border-top:3px double #8f8069;margin-top:15px;padding:11px 2px 0;display:flex;justify-content:space-between;gap:8px;font:700 12px Georgia,serif;letter-spacing:.08em}
 .dr .ledger-total{color:#a45f49}.cr .ledger-total{color:#627b62}
 .balance-result{margin:22px auto 0;max-width:760px;border:3px double #8f8069;padding:20px;text-align:center;background:#f1e5d0;position:relative}
@@ -59,32 +58,32 @@
   <section class="ledger-side dr">
    <div class="side-title"><h2>DEBIT (Dr.)</h2><span>WHAT LIFE SPENT</span></div>
    <div class="entry-list">
-    <div class="entry"><div class="entry-no">VOUCHER 01</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.21%20PM%20(1).jpeg" alt="Memory photo 01" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 02</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.21%20PM.jpeg" alt="Memory photo 02" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 03</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.22%20PM%20(1).jpeg" alt="Memory photo 03" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 04</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.22%20PM%20(2).jpeg" alt="Memory photo 04" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 05</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.22%20PM.jpeg" alt="Memory photo 05" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 06</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.23%20PM%20(1).jpeg" alt="Memory photo 06" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 07</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.23%20PM.jpeg" alt="Memory photo 07" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 08</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.00%20PM%20(1).jpeg" alt="Memory photo 08" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 09</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.00%20PM.jpeg" alt="Memory photo 09" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">VOUCHER 10</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.01%20PM%20(1).jpeg" alt="Memory photo 10" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.21%20PM%20(1).jpeg" alt="Memory photo 01" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.21%20PM.jpeg" alt="Memory photo 02" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.22%20PM%20(1).jpeg" alt="Memory photo 03" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.22%20PM%20(2).jpeg" alt="Memory photo 04" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.22%20PM.jpeg" alt="Memory photo 05" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.23%20PM%20(1).jpeg" alt="Memory photo 06" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%206.10.23%20PM.jpeg" alt="Memory photo 07" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.00%20PM%20(1).jpeg" alt="Memory photo 08" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.00%20PM.jpeg" alt="Memory photo 09" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.01%20PM%20(1).jpeg" alt="Memory photo 10" loading="lazy"></div>
    </div>
    <div class="ledger-total"><span>TOTAL DEBIT</span><span>ALL THE GOOD TIMES</span></div>
   </section>
   <section class="ledger-side cr">
    <div class="side-title"><h2>CREDIT (Cr.)</h2><span>WHAT STAYED FOREVER</span></div>
    <div class="entry-list">
-    <div class="entry"><div class="entry-no">RECEIPT 01</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.01%20PM%20(2).jpeg" alt="Memory photo 11" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">RECEIPT 02</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.01%20PM.jpeg" alt="Memory photo 12" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">RECEIPT 03</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.02%20PM.jpeg" alt="Memory photo 13" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">RECEIPT 04</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.03%20PM%20(1).jpeg" alt="Memory photo 14" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">RECEIPT 05</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.03%20PM%20(2).jpeg" alt="Memory photo 15" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">RECEIPT 06</div><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.03%20PM%20(3).jpeg" alt="Memory photo 16" loading="lazy"></div>
-    <div class="entry"><div class="entry-no">RECEIPT 07</div><div class="photo-slot"><b>PHOTO SLOT 17</b><small>Drop a picture here</small></div></div>
-    <div class="entry"><div class="entry-no">RECEIPT 08</div><div class="photo-slot"><b>PHOTO SLOT 18</b><small>Drop a picture here</small></div></div>
-    <div class="entry"><div class="entry-no">RECEIPT 09</div><div class="photo-slot"><b>PHOTO SLOT 19</b><small>Drop a picture here</small></div></div>
-    <div class="entry"><div class="entry-no">RECEIPT 10</div><div class="photo-slot"><b>PHOTO SLOT 20</b><small>Drop a picture here</small></div></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.01%20PM%20(2).jpeg" alt="Memory photo 11" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.01%20PM.jpeg" alt="Memory photo 12" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.02%20PM.jpeg" alt="Memory photo 13" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.03%20PM%20(1).jpeg" alt="Memory photo 14" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.03%20PM%20(2).jpeg" alt="Memory photo 15" loading="lazy"></div>
+    <div class="entry"><img class="memory-photo" src="../WhatsApp%20Image%202026-12-02%20at%209.54.03%20PM%20(3).jpeg" alt="Memory photo 16" loading="lazy"></div>
+    <div class="entry"><div class="photo-slot"><b>PHOTO SLOT 17</b><small>Drop a picture here</small></div></div>
+    <div class="entry"><div class="photo-slot"><b>PHOTO SLOT 18</b><small>Drop a picture here</small></div></div>
+    <div class="entry"><div class="photo-slot"><b>PHOTO SLOT 19</b><small>Drop a picture here</small></div></div>
+    <div class="entry"><div class="photo-slot"><b>PHOTO SLOT 20</b><small>Drop a picture here</small></div></div>
    </div>
    <div class="ledger-total"><span>TOTAL CREDIT</span><span>THE PRICELESS RETURNS</span></div>
   </section>
