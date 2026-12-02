@@ -27,7 +27,7 @@ function preparePuzzle(p){
 function validatePuzzles(){PUZZLES.forEach(p=>{try{p.moves=preparePuzzle(p);p.validationError="";}catch(e){p.moves=[];p.validationError=e.message;console.error("Puzzle disabled:",p.title,e);}});}
 function renderLevels(){
  const host=document.getElementById("levels");
- host.innerHTML=chapters.map((c,i)=>'<article class="level-card '+(unlocked[i]?"unlocked":"")+'"><div class="photo-slip slip-'+(i+1)+'"><span class="photo-caption">'+c.label+'</span><span class="photo-mark">'+String(i+1).padStart(2,"0")+'</span></div><div class="level-meta">PAGE 0'+(i+1)+' <span>'+(unlocked[i]?"opened":"still tucked in")+'</span></div><h3>'+c.title+'</h3><p>'+c.desc+'</p>'+(unlocked[i]?'<a href="'+c.url+'">Lift the corner and read ↗</a>':'<span class="locked-caption">Folded shut · key '+(i+1)+'</span>')+'</article>').join("");
+ host.innerHTML=chapters.map((c,i)=>'<article class="level-card '+(unlocked[i]?"unlocked":"")+'"><div class="photo-slip slip-'+(i+1)+'"><img class="chapter-photo" src="assets/pratibha-0'+(i+1)+'.jpg" alt="Pratibha, childhood photo '+(i+1)+'"><span class="photo-caption">'+c.label+'</span><span class="photo-mark">'+String(i+1).padStart(2,"0")+'</span></div><div class="level-meta">PAGE 0'+(i+1)+' <span>'+(unlocked[i]?"opened":"still tucked in")+'</span></div><h3>'+c.title+'</h3><p>'+c.desc+'</p>'+(unlocked[i]?'<a href="'+c.url+'">Lift the corner and read ↗</a>':'<span class="locked-caption">Folded shut · key '+(i+1)+'</span>')+'</article>').join("");
  const count=unlocked.filter(Boolean).length;
  document.getElementById("progressText").textContent=count+" / 4 keys found";
  document.querySelectorAll("#progress span").forEach((s,i)=>s.classList.toggle("done",!!unlocked[i]));
