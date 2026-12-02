@@ -12,9 +12,8 @@ const chapters=[
  {title:"The Queen",url:"chapters/the-queen.html",desc:"The person behind the chessboard.",label:"a portrait"}, {title:"The Memories",url:"chapters/the-memories.html",desc:"Moments worth keeping close.",label:"the keepsakes"},
  {title:"The Unwritten Chapter",url:"chapters/unwritten.html",desc:"A birthday letter for you.",label:"open last"}
 ];
-// TEMPORARY EDITING MODE: all five chapters are open while the scrapbook is being built.
-let unlocked=Array(4).fill(true),active=0,game=null,selected=null,legalTargets=[],ply=0,hintOpen=false,blackTimer=null,userColor="w";
-function readKeys(){try{const a=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.from({length:5},(_,i)=>!!a[i]);}catch{return Array(4).fill(false)}}
+let unlocked=readKeys(),active=0,game=null,selected=null,legalTargets=[],ply=0,hintOpen=false,blackTimer=null,userColor="w";
+function readKeys(){try{const a=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.from({length:4},(_,i)=>!!a[i]);}catch{return Array(4).fill(false)}}
 function saveKeys(){localStorage.setItem(STORAGE,JSON.stringify(unlocked));}
 function preparePuzzle(p){
  const g=new Chess(p.fen);
@@ -50,7 +49,7 @@ function loadPuzzle(n){
  document.getElementById("rewardTitle").textContent="Key "+(n+1)+" found";
  document.getElementById("sideToMove").textContent=(userColor==="w"?"WHITE":"BLACK")+" TO MOVE";
  renderBoard();
- document.getElementById("nextPuzzle").disabled=n===4;
+ document.getElementById("nextPuzzle").disabled=n===PUZZLES.length-1;
 }
 function renderBoard(){
  const host=document.getElementById("board");host.innerHTML="";
@@ -117,9 +116,9 @@ document.addEventListener("DOMContentLoaded",()=>{
  validatePuzzles();
  renderLevels();loadPuzzle(0);
  document.getElementById("resetPuzzle").addEventListener("click",resetCurrent);
- document.getElementById("nextPuzzle").addEventListener("click",()=>loadPuzzle(Math.min(4,active+1)));
+ document.getElementById("nextPuzzle").addEventListener("click",()=>loadPuzzle(Math.min(PUZZLES.length-1,active+1)));
  document.getElementById("hintPuzzle").addEventListener("click",()=>{hintOpen=!hintOpen;document.getElementById("hintCopy").hidden=!hintOpen;document.getElementById("hintPuzzle").textContent=hintOpen?"Fold hint away":"Open a hint";});
  document.getElementById("startQuest").addEventListener("click",()=>document.getElementById("puzzles").scrollIntoView({behavior:"smooth"}));
  if(new URLSearchParams(location.search).has("locked"))document.getElementById("lockedToast").hidden=false;
- document.getElementById("resetProgress").addEventListener("click",()=>{if(confirm("Reset all five keys on this browser?")){unlocked=Array(4).fill(false);saveKeys();renderLevels();loadPuzzle(0);}});
+ document.getElementById("resetProgress").addEventListener("click",()=>{if(confirm("Reset all four keys on this browser?")){unlocked=Array(4).fill(false);saveKeys();renderLevels();loadPuzzle(0);}});
 });
