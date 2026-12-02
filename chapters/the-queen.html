@@ -1,1 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8e9d8"><title>The Queen · Pratibha's Scrapbook</title><link rel="stylesheet" href="../style.css"><script src="../chapter.js" defer></script></head><body data-chapter="1"><div class="wrap"><header class="topbar"><a class="logo" href="../index.html" style="text-decoration:none">little things, <span>big memories.</span></a><div class="topnote">chapter 02 ✂</div></header><div class="locked-note" id="lockedNote"><div style="font-size:56px">🔒</div><h1>This page is still tucked away!</h1><p>Head back to the scrapbook and solve puzzle 2 to earn its key.</p><a class="btn" href="../index.html?locked=1">Back to the puzzles</a></div><main class="chapter-page" id="chapterContent" hidden><a class="backlink" href="../index.html#chapters">← Back to all five pages</a><article class="chapter-paper"><div class="paperclip"></div><div class="chapter-mark">👑</div><div class="tag">Not just the chess piece</div><h1>The Queen</h1><p class="chapter-copy">There is so much more to you than the things you achieve. Your humour, your little habits, the way you show up, and all the things that make you unmistakably you — those are the things that make this page yours.</p><p class="scribble">A queen may be powerful on a board. You get to be wonderfully, completely yourself off it.</p><div style="margin-top:35px;border-top:1px dashed #decdb5;padding-top:18px;font:16px Kalam,cursive;color:#d96e59">A page from your birthday scrapbook · 03 December</div></article><p style="text-align:center"><a class="btn secondary" href="../index.html#chapters">Back to the scrapbook</a></p></main><footer class="footer"><span>Made with care, just for you ♡</span><span>Pratibha · chapter 02</span></footer></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee9dc">
+<title>The Queen's Gazette · Pratibha</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../chapter.js" defer></script>
+<style>
+.queen-paper{--ink:#201e1a;--muted:#686258;max-width:1040px;margin:28px auto 42px;padding:clamp(18px,4vw,42px);background:#f4f0e6;color:var(--ink);border:1px solid #c8c0b1;box-shadow:0 12px 35px #17212a22;font-family:Georgia,'Times New Roman',serif;position:relative}
+.queen-paper:before{content:"";position:absolute;inset:7px;border:1px solid #d8d0c1;pointer-events:none}
+.queen-masthead{text-align:center;border-bottom:4px double var(--ink);padding:8px 8px 15px;position:relative}
+.queen-edition{display:flex;justify-content:space-between;gap:12px;font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid #8e877b;padding-bottom:8px}
+.queen-nameplate{font-size:clamp(36px,7vw,72px);line-height:.95;letter-spacing:-3px;font-weight:900;margin:16px 0 8px;text-transform:uppercase}
+.queen-tagline{font:italic 15px Georgia,serif;color:var(--muted)}
+.queen-headline{text-align:center;padding:22px 8px 18px;border-bottom:1px solid #8e877b}
+.queen-kicker{font:700 10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#625b50}
+.queen-headline h1{font-size:clamp(32px,6vw,60px);line-height:.98;letter-spacing:-1.5px;margin:10px auto;max-width:850px}
+.queen-deck{font-size:clamp(15px,2vw,19px);line-height:1.45;max-width:760px;margin:0 auto;color:#514b43}
+.queen-byline{font:700 10px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;margin-top:15px;color:var(--muted)}
+.queen-lead-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr);gap:24px;padding:22px 0;border-bottom:3px double var(--ink)}
+.queen-story{font-size:16px;line-height:1.68;text-align:justify}
+.queen-story p{margin:0 0 13px}
+.queen-story .dropcap:first-letter{float:left;font-size:58px;line-height:.78;padding:7px 7px 0 0;font-weight:bold}
+.queen-photo{min-height:290px;border:1px solid #777064;background:repeating-linear-gradient(0deg,#ebe6da 0,#ebe6da 1px,#f0ecdf 1px,#f0ecdf 4px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;outline:1px solid #c8c0b1;outline-offset:-7px}
+.queen-photo .photo-icon{font-size:42px;line-height:1;margin-bottom:12px}
+.queen-photo strong{font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.queen-photo small{font:italic 12px Georgia,serif;color:#777064;margin-top:8px}
+.queen-photo figcaption{font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#6b655b;margin-top:20px}
+.queen-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #8e877b}
+.queen-column{font-size:14px;line-height:1.6;text-align:justify}
+.queen-column+.queen-column{border-left:1px solid #b9b1a3;padding-left:18px}
+.queen-column h2{font:bold 19px Georgia,serif;line-height:1.1;margin:0 0 9px}
+.queen-column p{margin:0}
+.queen-pullquote{margin:20px 0;padding:15px 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center;font:bold italic clamp(19px,3vw,27px)/1.25 Georgia,serif}
+.queen-footerline{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font:700 9px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.queen-back{max-width:1040px;margin:0 auto 30px;text-align:center}
+.queen-paper a{color:inherit}
+@media(max-width:700px){.queen-lead-grid{grid-template-columns:1fr}.queen-photo{min-height:230px;grid-row:1}.queen-columns{grid-template-columns:1fr;gap:14px}.queen-column+.queen-column{border-left:0;border-top:1px solid #b9b1a3;padding:14px 0 0}.queen-edition{font-size:8px;letter-spacing:1px}.queen-nameplate{letter-spacing:-1.5px}.queen-footerline{font-size:8px}}
+</style>
+</head>
+<body data-chapter="1">
+<div class="wrap">
+<header class="topbar"><a class="logo" href="../index.html" style="text-decoration:none">little things, <span>big memories.</span></a><div class="topnote">chapter 02 ✂</div></header>
+<div class="locked-note" id="lockedNote"><div style="font-size:56px">🔒</div><h1>This page is still tucked away!</h1><p>Head back to the scrapbook and solve puzzle 2 to earn its key.</p><a class="btn" href="../index.html?locked=1">Back to the puzzles</a></div>
+<main id="chapterContent" hidden>
+<div class="queen-paper">
+<header class="queen-masthead">
+<div class="queen-edition"><span>THE CHECKMATE CHRONICLE</span><span>Birthday Special · No. 03</span><span>03 December 2026</span></div>
+<div class="queen-nameplate">The Queen's Gazette</div>
+<div class="queen-tagline">A special edition celebrating the person behind the pieces</div>
+</header>
+<section class="queen-headline">
+<div class="queen-kicker">A story of purpose, patience &amp; a very full calendar</div>
+<h1>She teaches little minds to think big.</h1>
+<p class="queen-deck">From teaching children the game of chess to clearing CA Foundation I, Pratibha is quietly making every move count.</p>
+<div class="queen-byline">By The Birthday Desk · Special Feature</div>
+</section>
+<section class="queen-lead-grid">
+<article class="queen-story">
+<p class="dropcap">Some people make an impression by making the loudest moves. Pratibha has a different way of doing it: one thoughtful move at a time. She teaches young children to play chess, introducing them to a game where patience matters, every decision has a consequence, and the next move is always worth thinking about.</p>
+<p>That same sense of purpose shows up well beyond the chessboard. Her routine is famously hectic, yet she keeps showing up for the things she has set her mind to. Clearing CA Foundation I is one milestone in that journey — earned alongside a schedule that leaves very little room to simply switch off.</p>
+<p>And then there are the choices people don't always see: the outings with friends she has skipped, the plans she has put aside, and the time she has chosen to invest in her goals instead. Not because those moments don't matter, but because she knows what she is working towards.</p>
+</article>
+<figure class="queen-photo">
+<div class="photo-icon">♕</div>
+<strong>Portrait of the Queen</strong>
+<small>Photo space reserved — her picture goes here</small>
+<figcaption>Our cover star · Pratibha</figcaption>
+</figure>
+</section>
+<section class="queen-columns">
+<article class="queen-column"><h2>A teacher, one move at a time</h2><p>For the little kids she teaches, chess is more than moving pieces across 64 squares. It is practice in focus, patience and thinking ahead. And she gets to be the person who makes that first move feel possible.</p></article>
+<article class="queen-column"><h2>Discipline, not headlines</h2><p>A packed routine can be exhausting. What stands out is the discipline to keep going, to make time for responsibilities, and to stay committed even when the easier option is to postpone the work.</p></article>
+<article class="queen-column"><h2>The plans she chose to postpone</h2><p>There were times when friends were heading out and she chose her study goals instead. Those sacrifices may not show up on a certificate, but they are part of the effort behind every achievement.</p></article>
+</section>
+<div class="queen-pullquote">“The strongest moves are often the ones nobody sees.”</div>
+<section class="queen-story">
+<p>Of course, no newspaper could fit a whole person into a few columns. There is more to Pratibha than a result, a routine, or a list of responsibilities. But these are some of the things that have inspired us: her commitment, the way she keeps her promises to herself, the care she puts into teaching, and the determination to keep moving towards what matters to her.</p>
+<p>So here's to every early start, every page studied, every little chess lesson, every plan postponed for a bigger purpose — and all the chapters still waiting to be written.</p>
+</section>
+<footer class="queen-footerline"><span>Printed with admiration</span><span>One queen. Countless moves.</span><span>End of special edition</span></footer>
+</div>
+<div class="queen-back"><a class="btn secondary" href="../index.html#chapters">← Back to the scrapbook</a></div>
+</main>
+<footer class="footer"><span>Made with care, just for you ♡</span><span>Pratibha · chapter 02</span></footer>
+</div>
+</body></html>
