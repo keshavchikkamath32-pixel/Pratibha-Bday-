@@ -2,23 +2,19 @@ import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 
 const PUZZLES = [
  {title:"The Decoy",rating:690,mate:2,fen:"r5k1/pp3pp1/n2p1q1p/2pP4/2P5/P1NB1b2/1P2QP2/4R1K1 w - - 0 21",line:["Qe8+","Rxe8","Rxe8#"],hint:"The queen can step onto the back rank with check. What happens if the rook takes it?",theme:"Back-rank decoy"},
- {title:"The Knight's Exit",rating:1174,mate:3,fen:"2Q5/6pp/p4pk1/1p2p3/3q4/1P4P1/P4nBP/5RK1 b - - 5 33",line:["Nh3+","Kh1","Qg1+","Rxg1","Nf2#"],hint:"The knight begins the attack. Notice the queen's route to g1 after the king is pushed into the corner.",theme:"Smothered mate"},
- {title:"The Rook Sacrifice",rating:1806,mate:4,fen:"2k4r/ppp5/4Rpq1/3p4/1P1P1p2/2P2NPr/P3QPK1/4R3 b - - 1 26",line:["Rxg3+","fxg3","Qxg3+","Kf1","Rh1+","Ng1","Qxg1#"],hint:"The rook sacrifice clears the g-file. The queen and remaining rook take over with a sequence of forcing checks.",theme:"Sacrifice and king hunt"},
- {title:"The Back-Rank Net",rating:2153,mate:3,fen:"1rbn1r2/1p2k1p1/pNnR1p2/4p3/2N1P1p1/4K2P/B4P2/3R4 w - - 0 32",line:["Rd7+","Bxd7","Rxd7+","Ke8","Nd6#"],hint:"The first rook check invites the bishop to take. The second rook check drags the king onto the back rank, where the knight finishes.",theme:"Knight and queen net"},
+ {title:"The Knight's Exit",rating:1174,mate:3,fen:"2Q5/6pp/p4pk1/1p2p3/3q4/1P4P1/P4nBP/5RK1 b - - 5 33",line:["Nh3+","Kh1","Qg1+","Rxg1","Nf2#"],hint:"The knight begins the attack. Notice the queen's route to g1 after the king is pushed into the corner.",theme:"Smothered mate"}, {title:"The Back-Rank Net",rating:2153,mate:3,fen:"1rbn1r2/1p2k1p1/pNnR1p2/4p3/2N1P1p1/4K2P/B4P2/3R4 w - - 0 32",line:["Rd7+","Bxd7","Rxd7+","Ke8","Nd6#"],hint:"The first rook check invites the bishop to take. The second rook check drags the king onto the back rank, where the knight finishes.",theme:"Knight and queen net"},
  {title:"The Last Combination",rating:2466,mate:6,fen:"r2qkb1r/ppp2ppp/1n6/4N3/3n4/1BNP4/PPP2PPP/R1Bb1RK1 w kq - 0 10",line:["Bxf7+","Ke7","Bg5+","Kd6","Ne4+","Kxe5","f4+","Kf5","Ng3+","Kg4","Bh5#"],hint:"A long forcing sequence. Keep checking, but don't rush: the knight and bishop coordinate to close the final escape square.",theme:"A king hunt"}
 ];
 
 const STORAGE="pratibha-scrapbook-keys-v1";
 const chapters=[
  {title:"The Strategist",url:"chapters/strategist.html",desc:"A note about the way your mind works.",label:"a little note"},
- {title:"The Queen",url:"chapters/the-queen.html",desc:"The person behind the chessboard.",label:"a portrait"},
- {title:"The Journey",url:"chapters/the-journey.html",desc:"A milestone, and everything still ahead.",label:"the next page"},
- {title:"The Memories",url:"chapters/the-memories.html",desc:"Moments worth keeping close.",label:"the keepsakes"},
+ {title:"The Queen",url:"chapters/the-queen.html",desc:"The person behind the chessboard.",label:"a portrait"}, {title:"The Memories",url:"chapters/the-memories.html",desc:"Moments worth keeping close.",label:"the keepsakes"},
  {title:"The Unwritten Chapter",url:"chapters/unwritten.html",desc:"A birthday letter for you.",label:"open last"}
 ];
 // TEMPORARY EDITING MODE: all five chapters are open while the scrapbook is being built.
-let unlocked=Array(5).fill(true),active=0,game=null,selected=null,legalTargets=[],ply=0,hintOpen=false,blackTimer=null,userColor="w";
-function readKeys(){try{const a=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.from({length:5},(_,i)=>!!a[i]);}catch{return Array(5).fill(false)}}
+let unlocked=Array(4).fill(true),active=0,game=null,selected=null,legalTargets=[],ply=0,hintOpen=false,blackTimer=null,userColor="w";
+function readKeys(){try{const a=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.from({length:5},(_,i)=>!!a[i]);}catch{return Array(4).fill(false)}}
 function saveKeys(){localStorage.setItem(STORAGE,JSON.stringify(unlocked));}
 function preparePuzzle(p){
  const g=new Chess(p.fen);
@@ -33,7 +29,7 @@ function renderLevels(){
  const host=document.getElementById("levels");
  host.innerHTML=chapters.map((c,i)=>'<article class="level-card '+(unlocked[i]?"unlocked":"")+'"><div class="photo-slip slip-'+(i+1)+'"><span class="photo-caption">'+c.label+'</span><span class="photo-mark">'+String(i+1).padStart(2,"0")+'</span></div><div class="level-meta">PAGE 0'+(i+1)+' <span>'+(unlocked[i]?"opened":"still tucked in")+'</span></div><h3>'+c.title+'</h3><p>'+c.desc+'</p>'+(unlocked[i]?'<a href="'+c.url+'">Lift the corner and read ↗</a>':'<span class="locked-caption">Folded shut · key '+(i+1)+'</span>')+'</article>').join("");
  const count=unlocked.filter(Boolean).length;
- document.getElementById("progressText").textContent=count+" / 5 keys found";
+ document.getElementById("progressText").textContent=count+" / 4 keys found";
  document.querySelectorAll("#progress span").forEach((s,i)=>s.classList.toggle("done",!!unlocked[i]));
 }
 function loadPuzzle(n){
@@ -44,7 +40,7 @@ function loadPuzzle(n){
  document.getElementById("puzzlePrompt").textContent=(userColor==="w"?"White":"Black")+" to move · mate in "+p.mate+".";
  document.getElementById("puzzleDifficulty").textContent="LICHESS RATING "+p.rating;
  document.getElementById("ratingMark").textContent=String(p.rating);
- document.getElementById("puzzleNumber").textContent="POSITION 0"+(n+1)+" / 05";
+ document.getElementById("puzzleNumber").textContent="POSITION 0"+(n+1)+" / 04";
  document.getElementById("feedback").textContent=p.validationError?"This puzzle is being repaired: "+p.validationError:(unlocked[n]?"This position is solved. Your key has been kept.":"Find the forcing line. Every move matters.");
  document.getElementById("hintCopy").hidden=true;
  document.getElementById("hintCopy").textContent=p.hint;
@@ -125,5 +121,5 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.getElementById("hintPuzzle").addEventListener("click",()=>{hintOpen=!hintOpen;document.getElementById("hintCopy").hidden=!hintOpen;document.getElementById("hintPuzzle").textContent=hintOpen?"Fold hint away":"Open a hint";});
  document.getElementById("startQuest").addEventListener("click",()=>document.getElementById("puzzles").scrollIntoView({behavior:"smooth"}));
  if(new URLSearchParams(location.search).has("locked"))document.getElementById("lockedToast").hidden=false;
- document.getElementById("resetProgress").addEventListener("click",()=>{if(confirm("Reset all five keys on this browser?")){unlocked=Array(5).fill(false);saveKeys();renderLevels();loadPuzzle(0);}});
+ document.getElementById("resetProgress").addEventListener("click",()=>{if(confirm("Reset all five keys on this browser?")){unlocked=Array(4).fill(false);saveKeys();renderLevels();loadPuzzle(0);}});
 });
