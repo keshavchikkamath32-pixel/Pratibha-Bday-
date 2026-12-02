@@ -594,3 +594,44 @@ body{background-color:#eee2d0;background-image:linear-gradient(90deg,#e4d4be 1px
 .pratibha-scrapbook .scrap-gallery-heading h2{text-shadow:0 1px 0 #fffdf7}
 .pratibha-scrapbook .scrap-introline{border-color:#b47a7c}
 .pratibha-scrapbook .scrap-bottom-nav a{border-color:#b47a7c}
+
+
+/* DEC 02 — give scrapbook lettering its own soft paper backing for legibility */
+.pratibha-scrapbook .scrap-logo,
+.pratibha-scrapbook .scrap-date,
+.pratibha-scrapbook .scrap-kicker,
+.pratibha-scrapbook .scrap-section-heading h2,
+.pratibha-scrapbook .scrap-gallery-heading h2,
+.pratibha-scrapbook .scrap-section-heading p,
+.pratibha-scrapbook .gallery-aside,
+.pratibha-scrapbook .scrap-bottom-nav{
+  background:rgba(255,253,247,.94);
+  box-shadow:2px 3px 0 rgba(49,95,125,.16);
+  padding:5px 10px;
+  border-radius:3px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.pratibha-scrapbook .scrap-logo{display:inline-block;padding:5px 11px}
+.pratibha-scrapbook .scrap-date{display:inline-block}
+.pratibha-scrapbook .scrap-kicker{display:inline-block;padding:4px 8px}
+.pratibha-scrapbook .scrap-section-heading h2,
+.pratibha-scrapbook .scrap-gallery-heading h2{display:inline-block}
+.pratibha-scrapbook .scrap-section-heading p{display:table;margin:7px auto 0}
+.pratibha-scrapbook .gallery-aside{display:inline-block}
+.pratibha-scrapbook .scrap-introline{
+  background:rgba(255,253,247,.93);
+  padding:10px 12px;
+  box-shadow:2px 3px 0 rgba(49,95,125,.15);
+  border:1px solid rgba(180,122,124,.45);
+}
+.pratibha-scrapbook .scrap-bottom-nav{
+  padding:10px 12px;
+  box-shadow:2px 3px 0 rgba(49,95,125,.15);
+}
+@media(max-width:600px){
+  .pratibha-scrapbook .scrap-date{padding:4px 7px}
+  .pratibha-scrapbook .scrap-introline{padding:8px}
+  .pratibha-scrapbook .scrap-section-heading h2,
+  .pratibha-scrapbook .scrap-gallery-heading h2{padding:5px 8px}
+}
