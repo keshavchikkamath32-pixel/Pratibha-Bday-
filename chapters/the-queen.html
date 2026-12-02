@@ -72,38 +72,40 @@ body[data-chapter="1"]::after{
 }
 .queen-clipping{
   position:absolute;overflow:hidden;box-sizing:border-box;
-  color:#171613;background:#f5f0e4;border:1px solid #b9ae9b;
+  color:#171613;background-color:#f5f0e4;border:1px solid #b9ae9b;
   box-shadow:4px 7px 0 #53483830,8px 12px 22px #211a1425;
-  padding:12px 10px;
+  padding:12px 10px 88px;
   background-image:
-    repeating-linear-gradient(0deg,transparent 0 5px,#4c473f 5px 5.6px,transparent 5.6px 7px),
-    repeating-linear-gradient(90deg,transparent 0 32%,#aaa08f 32.2% 32.6%,transparent 33% 66%,#aaa08f 66.2% 66.6%,transparent 67%);
+    linear-gradient(to bottom,#f5f0e4 0 64%,transparent 64%),
+    repeating-linear-gradient(0deg,transparent 0 2.6px,#38342e 2.6px 3.1px,transparent 3.1px 4.1px),
+    repeating-linear-gradient(90deg,transparent 0 31%,#a89e8d 31.2% 31.7%,transparent 32% 64%,#a89e8d 64.2% 64.7%,transparent 65%);
   clip-path:polygon(1% 0,99% 1%,100% 95%,91% 98%,82% 96%,72% 100%,62% 97%,52% 100%,42% 97%,32% 100%,22% 97%,12% 99%,0 96%);
 }
 .queen-clipping::before{
-  content:"THE CHECKMATE CHRONICLE";
+  content:"THE CHECKMATE CHRONICLE  ·  SPECIAL EDITION";
   display:block;text-align:center;white-space:nowrap;
-  font:900 9px/1 Georgia,serif;letter-spacing:1px;
-  padding-bottom:7px;margin-bottom:8px;border-bottom:3px double #27231e;
+  font:900 8px/1 Georgia,serif;letter-spacing:.8px;
+  padding-bottom:6px;margin-bottom:7px;border-bottom:3px double #27231e;
   background:#f5f0e4;
 }
 .queen-clipping::after{
-  display:block;text-align:center;background:#f5f0e4;
-  font:900 112px/.95 "DejaVu Sans","Segoe UI Symbol",serif;
-  color:#111;letter-spacing:-9px;text-shadow:2px 1px 0 #111;
+  position:absolute;left:0;right:0;bottom:7px;height:100px;
+  display:block;text-align:center;background:transparent;
+  font:900 104px/.95 "DejaVu Sans","Segoe UI Symbol",serif;
+  color:#111;letter-spacing:-12px;text-shadow:2px 1px 0 #111;
 }
 .queen-clipping-left{
   left:0;top:95px;width:190px;height:300px;transform:rotate(-7deg);
 }
-.queen-clipping-left::after{content:"♞";padding-top:25px}
+.queen-clipping-left::after{content:"♞  ♟";padding-top:4px}
 .queen-clipping-right{
   right:0;top:330px;width:190px;height:285px;transform:rotate(7deg);
 }
-.queen-clipping-right::after{content:"♛";padding-top:18px;font-size:125px}
+.queen-clipping-right::after{content:"♛  ♝";padding-top:4px;font-size:106px}
 .queen-clipping-bottom{
   left:4%;top:690px;width:165px;height:230px;transform:rotate(4deg);
 }
-.queen-clipping-bottom::after{content:"♝";padding-top:8px;font-size:100px}
+.queen-clipping-bottom::after{content:"♜  ♟";padding-top:12px;font-size:88px}
 .queen-paper{z-index:1}
 .queen-paper:after{
   content:"✂";position:absolute;right:-15px;top:24px;width:34px;height:34px;
