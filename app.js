@@ -5,7 +5,7 @@ const PUZZLES = [
  {title:"The Knight's Exit",rating:1174,mate:3,fen:"2Q5/6pp/p4pk1/1p2p3/3q4/1P4P1/P4nBP/5RK1 b - - 5 33",line:["Nh3+","Kh1","Qg1+","Rxg1","Nf2#"],hint:"The knight begins the attack. Notice the queen's route to g1 after the king is pushed into the corner.",theme:"Smothered mate"},
  {title:"The Rook Sacrifice",rating:1806,mate:4,fen:"2k4r/ppp5/4Rpq1/3p4/1P1P1p2/2P2NPr/P3QPK1/4R3 b - - 1 26",line:["Rxg3+","fxg3","Qxg3+","Kf1","Rh1+","Ng1","Qxg1#"],hint:"The rook sacrifice clears the g-file. The queen and remaining rook take over with a sequence of forcing checks.",theme:"Sacrifice and king hunt"},
  {title:"The Back-Rank Net",rating:2153,mate:3,fen:"1rbn1r2/1p2k1p1/pNnR1p2/4p3/2N1P1p1/4K2P/B4P2/3R4 w - - 0 32",line:["Rd7+","Bxd7","Rxd7+","Ke8","Nd6#"],hint:"The first rook check invites the bishop to take. The second rook check drags the king onto the back rank, where the knight finishes.",theme:"Knight and queen net"},
- {title:"The Last Combination",rating:2305,mate:7,fen:"rnbq1r2/pppnb1pk/4p3/3pP1p1/3P3P/2N5/PPP1QPP1/R3K1NR w KQ - 0 10",line:["hxg5+","Kg8","Rh8+","Kxh8","Qh5+","Kg8","g6","Nf6","exf6","Rxf6","Qh7+","Kf8","Qh8#"],hint:"Keep the attack alive with forcing checks. The rook sacrifice pulls the king into the open, then the queen and pawns close the net.",theme:"A king hunt"}
+ {title:"The Last Combination",rating:2466,mate:6,fen:"r2qkb1r/ppp2ppp/1n6/4N3/3n4/1BNP4/PPP2PPP/R1Bb1RK1 w kq - 0 10",line:["Bxf7+","Ke7","Bg5+","Kd6","Ne4+","Kxe5","f4+","Kf5","Ng3+","Kg4","Bh5#"],hint:"A long forcing sequence. Keep checking, but don't rush: the knight and bishop coordinate to close the final escape square.",theme:"A king hunt"}
 ];
 
 const STORAGE="pratibha-scrapbook-keys-v1";
@@ -27,7 +27,7 @@ function preparePuzzle(p){
  for(const san of p.line)verbose.push(replay.move(san));
  return verbose.map(m=>({from:m.from,to:m.to,promotion:m.promotion||undefined,san:m.san,color:m.color}));
 }
-function validatePuzzles(){PUZZLES.forEach(p=>{p.moves=preparePuzzle(p);});}
+function validatePuzzles(){PUZZLES.forEach(p=>{try{p.moves=preparePuzzle(p);p.validationError="";}catch(e){p.moves=[];p.validationError=e.message;console.error("Puzzle disabled:",p.title,e);}});}
 function renderLevels(){
  const host=document.getElementById("levels");
  host.innerHTML=chapters.map((c,i)=>'<article class="level-card '+(unlocked[i]?"unlocked":"")+'"><div class="photo-slip slip-'+(i+1)+'"><span class="photo-caption">'+c.label+'</span><span class="photo-mark">'+String(i+1).padStart(2,"0")+'</span></div><div class="level-meta">PAGE 0'+(i+1)+' <span>'+(unlocked[i]?"opened":"still tucked in")+'</span></div><h3>'+c.title+'</h3><p>'+c.desc+'</p>'+(unlocked[i]?'<a href="'+c.url+'">Lift the corner and read ↗</a>':'<span class="locked-caption">Folded shut · key '+(i+1)+'</span>')+'</article>').join("");
@@ -44,7 +44,7 @@ function loadPuzzle(n){
  document.getElementById("puzzleDifficulty").textContent="LICHESS RATING "+p.rating;
  document.getElementById("ratingMark").textContent=String(p.rating);
  document.getElementById("puzzleNumber").textContent="POSITION 0"+(n+1)+" / 05";
- document.getElementById("feedback").textContent=unlocked[n]?"This position is solved. Your key has been kept.":"Find the forcing line. Every move matters.";
+ document.getElementById("feedback").textContent=p.validationError?"This puzzle is being repaired: "+p.validationError:(unlocked[n]?"This position is solved. Your key has been kept.":"Find the forcing line. Every move matters.");
  document.getElementById("hintCopy").hidden=true;
  document.getElementById("hintCopy").textContent=p.hint;
  document.getElementById("hintPuzzle").textContent="Open a hint";
@@ -74,7 +74,7 @@ function renderBoard(){
  }));
 }
 function squareClick(sq){
- if(unlocked[active]||game.isGameOver()||game.turn()!==userColor)return;
+ if(unlocked[active]||PUZZLES[active].validationError||game.isGameOver()||game.turn()!==userColor)return;
  const piece=game.get(sq);
  if(selected){const target=legalTargets.find(m=>m.to===sq);if(target){attemptMove(selected,sq);return;}}
  if(piece&&piece.color===userColor){selected=sq;legalTargets=game.moves({square:sq,verbose:true});renderBoard();return;}
@@ -111,7 +111,7 @@ function solvePuzzle(){
 }
 function resetCurrent(){loadPuzzle(active);document.getElementById("feedback").textContent="Position reset. Find the line."; }
 document.addEventListener("DOMContentLoaded",()=>{
- try{validatePuzzles();}catch(e){document.getElementById("feedback").textContent="Puzzle validation error: "+e.message;return;}
+ validatePuzzles();
  renderLevels();loadPuzzle(0);
  document.getElementById("resetPuzzle").addEventListener("click",resetCurrent);
  document.getElementById("nextPuzzle").addEventListener("click",()=>loadPuzzle(Math.min(4,active+1)));
