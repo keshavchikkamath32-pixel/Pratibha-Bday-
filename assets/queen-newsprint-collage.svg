@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900">
+<defs>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .16 0 0 0 .13 0"/></filter>
+ <pattern id="print" width="190" height="220" patternUnits="userSpaceOnUse">
+  <rect width="190" height="220" fill="#f4efdf"/>
+  <text x="8" y="12" font-family="Georgia,serif" font-size="8" font-weight="bold" fill="#24221e">THE DAILY CHRONICLE</text>
+  <path d="M8 17H182" stroke="#24221e" stroke-width=".8"/>
+  <g fill="#3a3731" font-family="Georgia,serif" font-size="5.5">
+   <text x="8" y="28">A remarkable account of the day's events</text>
+   <text x="8" y="36">and the people who shaped them. Reports</text>
+   <text x="8" y="44">from across the city, carefully gathered</text>
+   <text x="8" y="52">and printed for the morning edition.</text>
+   <text x="8" y="60">The latest developments are followed by</text>
+   <text x="8" y="68">notes, observations and thoughtful views.</text>
+   <text x="8" y="76">Every detail tells a story worth reading.</text>
+   <text x="8" y="84">A new chapter begins with every issue.</text>
+   <text x="8" y="92">The public has taken keen interest in</text>
+   <text x="8" y="100">the announcement made earlier this week.</text>
+   <text x="8" y="108">Further reports are expected shortly.</text>
+   <text x="8" y="116">Correspondents confirm the account.</text>
+   <text x="8" y="124">A thoughtful move can change everything.</text>
+   <text x="8" y="132">Patience and practice remain essential.</text>
+   <text x="8" y="140">The story continues on the next page.</text>
+   <text x="8" y="148">Readers will find more in this edition.</text>
+   <text x="8" y="156">Special reports and editorial notes follow.</text>
+   <text x="8" y="164">The day's events are recorded in print.</text>
+   <text x="8" y="172">A careful eye notices what others miss.</text>
+   <text x="8" y="180">The chronicle preserves each small detail.</text>
+   <text x="8" y="188">Printed for readers near and far.</text>
+   <text x="8" y="196">Continued from the previous column.</text>
+  </g>
+ </pattern>
+</defs>
+<rect width="640" height="900" fill="#f2eddf"/>
+<rect x="10" y="10" width="620" height="880" fill="url(#print)" stroke="#29251f" stroke-width="2"/>
+<g opacity=".95" fill="#151515" stroke="#151515">
+ <!-- large queen -->
+ <path d="M100 590 Q83 566 95 543 Q106 529 120 543 Q131 526 145 543 Q157 530 169 544 Q181 560 165 590 L155 608 L155 694 L178 713 L178 741 L91 741 L91 713 L114 694 L114 608Z"/>
+ <circle cx="107" cy="536" r="9"/><circle cx="145" cy="523" r="10"/><circle cx="177" cy="537" r="8"/>
+ <path d="M109 606 L155 606 L150 688 L114 688Z"/>
+ <!-- bishop -->
+ <path d="M264 660 Q246 636 258 610 Q267 594 284 581 Q275 559 288 542 Q301 528 314 542 Q327 556 314 580 Q342 604 344 635 Q348 651 333 667 L333 709 L354 727 L354 746 L246 746 L246 727 L268 709Z"/>
+ <ellipse cx="301" cy="543" rx="8" ry="12"/>
+ <path d="M284 607 L318 607 L310 703 L291 703Z"/>
+ <!-- rook -->
+ <path d="M418 584 L418 555 L432 555 L432 539 L448 539 L448 555 L466 555 L466 539 L482 539 L482 555 L496 555 L496 584 L487 597 L487 700 L509 721 L509 746 L402 746 L402 721 L424 700 L424 597Z"/>
+ <path d="M430 603 L477 603 L470 697 L437 697Z"/>
+ <!-- knight silhouette -->
+ <path d="M30 742 Q36 706 66 685 Q82 671 103 673 Q93 657 101 642 Q114 620 139 632 Q158 640 154 660 Q149 675 134 681 Q163 690 174 718 L179 742Z"/>
+ <path d="M108 640 L117 618 L130 637" fill="none" stroke="#f2eddf" stroke-width="4"/>
+ <!-- pawn -->
+ <circle cx="557" cy="675" r="22"/><path d="M538 700 Q514 724 520 746 L594 746 Q600 724 576 700Z"/>
+</g>
+<g fill="#f2eddf" opacity=".85">
+ <path d="M0 755 Q150 746 300 759 T640 752 V900 H0Z"/>
+</g>
+<g fill="#181818" font-family="Georgia,serif" text-anchor="middle">
+ <text x="320" y="805" font-size="26" font-weight="bold" letter-spacing="3">THE CHESS EDITION</text>
+ <text x="320" y="830" font-size="12" letter-spacing="2">A SPECIAL REPORT · PEOPLE &amp; PURPOSE</text>
+</g>
+<rect width="640" height="900" filter="url(#grain)" opacity=".12"/>
+</svg>
