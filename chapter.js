@@ -1,7 +1,2 @@
-// TEMPORARY EDITING MODE: chapter pages stay open without solving puzzles.
-document.addEventListener("DOMContentLoaded",()=>{
-  const content=document.getElementById("chapterContent");
-  if(content) content.hidden=false;
-  const note=document.getElementById("lockedNote");
-  if(note) note.classList.remove("show");
-});
+const KEY="pratibha-scrapbook-keys-v1";
+document.addEventListener("DOMContentLoaded",()=>{const n=Number(document.body.dataset.chapter);let keys=[];try{keys=JSON.parse(localStorage.getItem(KEY)||"[]")}catch{}if(!keys[n]){document.getElementById("lockedNote").classList.add("show");document.getElementById("chapterContent").hidden=true;return}document.getElementById("chapterContent").hidden=false;});
