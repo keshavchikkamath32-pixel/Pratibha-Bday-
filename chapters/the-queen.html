@@ -38,6 +38,34 @@
 .queen-back{max-width:1040px;margin:0 auto 30px;text-align:center}
 .queen-paper a{color:inherit}
 @media(max-width:700px){.queen-lead-grid{grid-template-columns:1fr}.queen-photo{min-height:230px;grid-row:1}.queen-columns{grid-template-columns:1fr;gap:14px}.queen-column+.queen-column{border-left:0;border-top:1px solid #b9b1a3;padding:14px 0 0}.queen-edition{font-size:8px;letter-spacing:1px}.queen-nameplate{letter-spacing:-1.5px}.queen-footerline{font-size:8px}}
+
+/* Scrapbook backdrop: torn newspaper clippings tucked behind the main edition */
+body[data-chapter="1"]{position:relative;isolation:isolate;background-color:#e8e2d5;background-image:radial-gradient(#b9ae9b 0.65px,transparent 0.65px);background-size:7px 7px}
+body[data-chapter="1"]::before,
+body[data-chapter="1"]::after{
+  content:"THE DAILY CHRONICLE  ·  SPECIAL REPORT  ·  THE DAILY CHRONICLE  ·  SPECIAL REPORT  ·  NEWS FROM EVERY CORNER  ·  THE DAILY CHRONICLE  ·  SPECIAL REPORT  ·  CHESS AND CULTURE  ·  THE DAILY CHRONICLE  ·  SPECIAL REPORT  ·  NEWS FROM EVERY CORNER  ·  THE DAILY CHRONICLE  ·  SPECIAL REPORT";
+  position:fixed;z-index:-1;display:block;width:clamp(112px,16vw,205px);height:270px;overflow:hidden;
+  padding:13px 10px;background-color:#f7f2e7;color:#38342d;border:1px solid #c5bba9;
+  box-shadow:3px 5px 0 #8c806d33,8px 10px 22px #28211622;
+  font:700 9px/1.55 Georgia,serif;letter-spacing:.25px;text-align:justify;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 12px,#b8ae9d 12px 13px);
+  clip-path:polygon(2% 0,98% 1%,100% 96%,94% 98%,88% 96%,80% 100%,71% 97%,62% 100%,52% 97%,43% 100%,34% 97%,25% 100%,16% 97%,7% 99%,0 96%);
+}
+body[data-chapter="1"]::before{left:2.2vw;top:19vh;transform:rotate(-7deg)}
+body[data-chapter="1"]::after{right:2.4vw;top:48vh;transform:rotate(6deg);height:235px}
+.queen-paper{z-index:1}
+.queen-paper:after{
+  content:"✂";position:absolute;right:-15px;top:24px;width:34px;height:34px;
+  display:grid;place-items:center;background:#d7e3e5;color:#344b56;
+  border:1px dashed #71868b;border-radius:50%;font:18px Arial,sans-serif;
+  transform:rotate(13deg);box-shadow:1px 2px 0 #25252520
+}
+@media(max-width:760px){
+  body[data-chapter="1"]::before{left:-58px;top:17vh;width:118px;height:170px;opacity:.72}
+  body[data-chapter="1"]::after{right:-60px;top:57vh;width:118px;height:170px;opacity:.72}
+  .queen-paper:after{right:-7px;top:13px;width:27px;height:27px}
+}
+
 </style>
 </head>
 <body data-chapter="1">
