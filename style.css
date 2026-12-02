@@ -54,7 +54,7 @@ body{background-color:#eee2d0;background-image:linear-gradient(90deg,#e4d4be 1px
 .level-card:hover{transform:rotate(0) translateY(-6px)}
 .photo-slip{height:122px;position:relative;margin-bottom:12px;border:6px solid white;box-shadow:0 1px 4px #6a59431a;background:var(--slip)}
 .slip-1{--slip:linear-gradient(135deg,#d6e2d4,#f0ddc2 52%,#c99e8f)}.slip-2{--slip:linear-gradient(135deg,#e8c3ae,#f2e2bd 52%,#91b7ad)}.slip-3{--slip:linear-gradient(135deg,#c2d7df,#f1d5a2 55%,#d7b5c6)}.slip-4{--slip:linear-gradient(135deg,#dfc8b3,#d0dfd1 55%,#e7b99f)}.slip-5{--slip:linear-gradient(135deg,#d4c3dc,#efdfb6 55%,#a9c9c4)}
-.photo-caption{position:absolute;bottom:5px;left:6px;font:12px Kalam,cursive;color:#63564b;background:#fffdf0c9;padding:2px 5px;transform:rotate(-2deg)}
+.photo-slip{overflow:hidden}.chapter-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;position:absolute;inset:0}.slip-2 .chapter-photo{object-position:center 38%}.slip-3 .chapter-photo{object-position:center 48%}.slip-4 .chapter-photo{object-position:center 38%}.photo-caption,.photo-mark{z-index:1}.photo-caption{position:absolute;bottom:5px;left:6px;font:12px Kalam,cursive;color:#63564b;background:#fffdf0c9;padding:2px 5px;transform:rotate(-2deg)}
 .photo-mark{position:absolute;right:5px;top:3px;font:11px Kalam,cursive;color:#796a5d}
 .level-meta{display:flex;justify-content:space-between;gap:5px;font:9px 'DM Sans',sans-serif;letter-spacing:.09em;color:#a47b67}
 .level-meta span{letter-spacing:0;text-transform:none}
